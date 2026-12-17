@@ -15,6 +15,7 @@ Suraksha finds the right note by meaning, and never makes one up.
 [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-1a7f5a?style=flat-square)](LICENSE)
 
 [Demo video](https://youtu.be/T489xCrjCf0) ·
+[Slides](docs/Suraksha-Yaad.pdf) ·
 [Walkthrough](#walkthrough) ·
 [Features](#features) ·
 [How it works](#how-it-works) ·
@@ -28,7 +29,7 @@ Suraksha finds the right note by meaning, and never makes one up.
 
 <a href="https://youtu.be/T489xCrjCf0"><img src="docs/images/video.jpg" alt="Watch the demo video. Amma sits in her armchair with a tablet and asks in Hindi where the gas book is." width="100%"></a>
 
-**[▶ Watch the 2-minute demo video](https://youtu.be/T489xCrjCf0)**
+**[▶ Watch the 2-minute demo video](https://youtu.be/T489xCrjCf0)** &nbsp;·&nbsp; **[See the slides](docs/Suraksha-Yaad.pdf)**
 
 Built for the **BharatGen Embeddathon 2026** by
 [Naomi Andrea Pereira](https://github.com/paccmann218) and [Harshendra M](https://github.com/harshendram)
@@ -56,6 +57,7 @@ Built for the **BharatGen Embeddathon 2026** by
 | Results, and a comparison with keyword search | [Results](#results) and [EVALUATION.md](EVALUATION.md) |
 | Our test queries, what came back, and how often it was right | [TEST_QUERIES.md](TEST_QUERIES.md), or the [spreadsheet](api/eval/test_queries.csv) |
 | Languages tested | [Languages tested](#languages-tested) |
+| The presentation | [PowerPoint with speaker notes](docs/Suraksha-Yaad.pptx), or [PDF](docs/Suraksha-Yaad.pdf) |
 | Credits | [Credits](#credits) |
 
 ## What it does, and for whom
@@ -500,7 +502,7 @@ api/
 └── tests/
 web/               Amma, family and helper screens, the tour and "How it works" (Next.js, React, Tailwind)
 wear-os/           the watch app (Kotlin, Jetpack Compose)
-docs/images/       pictures used on this page
+docs/              the presentation, and pictures used on this page
 TEST_QUERIES.md    every held-out test item and what came back
 ```
 
@@ -563,7 +565,7 @@ Every other AI service in the original (language, speech and document models) wa
 - FastAPI, NumPy, httpx, moto, Cedar, Next.js, React, Tailwind CSS and Framer Motion
 - Syne, Instrument Sans, JetBrains Mono and Noto Sans fonts (SIL Open Font License)
 - Illustrations are SVG made for this project
-- AI coding tools (Claude Code) helped write the code, the sample sentences, the test set and this page. They are not part
+- AI coding tools (Claude Code) helped write the code, the sample sentences, the test set, this page and the slides. They are not part
   of the product
 
 ## Licence
