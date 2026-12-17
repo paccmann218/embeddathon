@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-label="Share of questions where the right note ranked first. Same language: Param 2 14, word matching 9, of 15; Across languages: Param 2 28, word matching 0, of 30; Hindi in English letters: Param 2 11, word matching 4, of 15; All questions: Param 2 53, word matching 13, of 60" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif">
+<rect x=".5" y=".5" width="839" height="329" rx="12" fill="#fffdf8" stroke="#ddd3c4"/>
+<rect x="240" y="23" width="12" height="12" rx="3" fill="#1a7f5a"/>
+<text x="260" y="34" font-size="14" fill="#65554c">Param 2 Embedding</text>
+<rect x="418" y="23" width="12" height="12" rx="3" fill="#a8a29e"/>
+<text x="438" y="34" font-size="14" fill="#65554c">Word matching</text>
+<text x="224" y="85" font-size="15" font-weight="400" text-anchor="end" fill="#2b1d17">Same language</text><text x="224" y="103" font-size="12.5" text-anchor="end" fill="#65554c">15 questions</text>
+<path d="M240 70h481.3q4 0 4 4v10q0 4 -4 4H240z" fill="#1a7f5a"/>
+<text x="735.3" y="84" font-size="14" font-weight="600" fill="#2b1d17">93%</text>
+<path d="M240 90h308.0q4 0 4 4v10q0 4 -4 4H240z" fill="#a8a29e"/>
+<text x="562.0" y="104" font-size="14" font-weight="400" fill="#65554c">60%</text>
+<text x="224" y="147" font-size="15" font-weight="400" text-anchor="end" fill="#2b1d17">Across languages</text><text x="224" y="165" font-size="12.5" text-anchor="end" fill="#65554c">30 questions</text>
+<path d="M240 132h481.3q4 0 4 4v10q0 4 -4 4H240z" fill="#1a7f5a"/>
+<text x="735.3" y="146" font-size="14" font-weight="600" fill="#2b1d17">93%</text>
+<text x="250.0" y="166" font-size="14" font-weight="400" fill="#65554c">0%</text>
+<text x="224" y="209" font-size="15" font-weight="400" text-anchor="end" fill="#2b1d17">Hindi in English letters</text><text x="224" y="227" font-size="12.5" text-anchor="end" fill="#65554c">15 questions</text>
+<path d="M240 194h377.3q4 0 4 4v10q0 4 -4 4H240z" fill="#1a7f5a"/>
+<text x="631.3" y="208" font-size="14" font-weight="600" fill="#2b1d17">73%</text>
+<path d="M240 214h134.7q4 0 4 4v10q0 4 -4 4H240z" fill="#a8a29e"/>
+<text x="388.7" y="228" font-size="14" font-weight="400" fill="#65554c">27%</text>
+<text x="224" y="271" font-size="15" font-weight="600" text-anchor="end" fill="#2b1d17">All questions</text><text x="224" y="289" font-size="12.5" text-anchor="end" fill="#65554c">60 questions</text>
+<path d="M240 256h455.3q4 0 4 4v10q0 4 -4 4H240z" fill="#1a7f5a"/>
+<text x="709.3" y="270" font-size="14" font-weight="600" fill="#2b1d17">88%</text>
+<path d="M240 276h108.7q4 0 4 4v10q0 4 -4 4H240z" fill="#a8a29e"/>
+<text x="362.7" y="290" font-size="14" font-weight="400" fill="#65554c">22%</text>
+<path d="M240 62V308" stroke="#ddd3c4" stroke-width="1"/>
+</svg>
