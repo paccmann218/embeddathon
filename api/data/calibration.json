@@ -1,0 +1,13 @@
+{
+ "answer": 0.71,
+ "maybe": 0.61,
+ "lead": 0.1,
+ "same_topic": 0.781,
+ "same_question": 0.631,
+ "intent": 0.145,
+ "intent_margin": 0.055,
+ "care": 0.66,
+ "topic": 0.613,
+ "calibrated": true,
+ "note": "chosen on the development half by eval/run.py"
+}

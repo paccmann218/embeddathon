@@ -1,0 +1,130 @@
+{
+ "drafted_by": "AI (Claude), for people to check",
+ "checked_by": {
+  "hi-IN": null,
+  "kn-IN": null,
+  "en-IN": null
+ },
+ "replies": {
+  "found": {
+   "hi-IN": "{name} ने बताया था:",
+   "kn-IN": "{name} ಹೇಳಿದ್ದರು:",
+   "en-IN": "{name} told me:"
+  },
+  "found_self": {
+   "hi-IN": "आपने बताया था:",
+   "kn-IN": "ನೀವು ಹೇಳಿದ್ದಿರಿ:",
+   "en-IN": "You told me:"
+  },
+  "unsure": {
+   "hi-IN": "मुझे पक्का नहीं पता। क्या इनमें से कोई है?",
+   "kn-IN": "ನನಗೆ ಖಚಿತವಿಲ್ಲ. ಇವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಇದೆಯೇ?",
+   "en-IN": "I'm not sure. Is it one of these?"
+  },
+  "unknown": {
+   "hi-IN": "यह मुझे किसी ने नहीं बताया। क्या मैं {name} से पूछूँ?",
+   "kn-IN": "ಇದನ್ನು ನನಗೆ ಯಾರೂ ಹೇಳಿಲ್ಲ. {name} ಅವರನ್ನು ಕೇಳಲೇ?",
+   "en-IN": "Nobody has told me this. Shall I ask {name}?"
+  },
+  "unknown_family": {
+   "hi-IN": "इस बारे में साझा की गई कोई बात मुझे नहीं मिली।",
+   "kn-IN": "ಈ ಬಗ್ಗೆ ಹಂಚಿಕೊಂಡ ಯಾವ ಮಾಹಿತಿಯೂ ಸಿಗಲಿಲ್ಲ.",
+   "en-IN": "I found nothing shared about this."
+  },
+  "asked": {
+   "hi-IN": "मैंने {name} से पूछा है। जवाब आते ही बताऊँगी।",
+   "kn-IN": "ನಾನು {name} ಅವರನ್ನು ಕೇಳಿದ್ದೇನೆ. ಉತ್ತರ ಬಂದ ತಕ್ಷಣ ಹೇಳುತ್ತೇನೆ.",
+   "en-IN": "I've asked {name}. I'll tell you as soon as there's an answer."
+  },
+  "remembered": {
+   "hi-IN": "ठीक है, याद रखूँगी।",
+   "kn-IN": "ಸರಿ, ನೆನಪಿಟ್ಟುಕೊಳ್ಳುತ್ತೇನೆ.",
+   "en-IN": "Okay, I'll remember that."
+  },
+  "medicine_log": {
+   "hi-IN": "आज की दवाएँ:",
+   "kn-IN": "ಇಂದಿನ ಮಾತ್ರೆಗಳು:",
+   "en-IN": "Today's medicines:"
+  },
+  "medicine_none": {
+   "hi-IN": "आज के लिए कोई दवा नहीं लिखी है।",
+   "kn-IN": "ಇಂದಿಗೆ ಯಾವ ಮಾತ್ರೆಯೂ ಬರೆದಿಲ್ಲ.",
+   "en-IN": "There are no medicines listed for today."
+  },
+  "medicine_confirm": {
+   "hi-IN": "कौन सी दवा ली? दबाकर बताइए।",
+   "kn-IN": "ಯಾವ ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡಿರಿ? ಒತ್ತಿ ಹೇಳಿ.",
+   "en-IN": "Which one did you take? Tap to confirm."
+  },
+  "medicine_saved": {
+   "hi-IN": "ठीक है, लिख लिया।",
+   "kn-IN": "ಸರಿ, ಬರೆದುಕೊಂಡೆ.",
+   "en-IN": "Okay, noted."
+  },
+  "medicine_not_taken": {
+   "hi-IN": "कोई बात नहीं। ये अभी बाकी हैं:",
+   "kn-IN": "ಪರವಾಗಿಲ್ಲ. ಇವು ಇನ್ನೂ ಬಾಕಿ ಇವೆ:",
+   "en-IN": "That's all right. These are still left:"
+  },
+  "medicine_all_done": {
+   "hi-IN": "आज की सारी दवाएँ हो गई हैं।",
+   "kn-IN": "ಇಂದಿನ ಎಲ್ಲಾ ಮಾತ್ರೆಗಳು ಮುಗಿದಿವೆ.",
+   "en-IN": "All of today's medicines are done."
+  },
+  "dose": {
+   "hi-IN": "दवा की मात्रा मैं नहीं बता सकती। {name} या डॉक्टर से पूछिए।",
+   "kn-IN": "ಮಾತ್ರೆಯ ಪ್ರಮಾಣವನ್ನು ನಾನು ಹೇಳಲಾರೆ. {name} ಅಥವಾ ಡಾಕ್ಟರ್ ಅವರನ್ನು ಕೇಳಿ.",
+   "en-IN": "I can't advise on doses. Please ask {name} or your doctor."
+  },
+  "tell_family": {
+   "hi-IN": "क्या यह संदेश {name} को भेज दूँ?",
+   "kn-IN": "ಈ ಸಂದೇಶವನ್ನು {name} ಅವರಿಗೆ ಕಳುಹಿಸಲೇ?",
+   "en-IN": "Shall I send this message to {name}?"
+  },
+  "sent": {
+   "hi-IN": "{name} को भेज दिया।",
+   "kn-IN": "{name} ಅವರಿಗೆ ಕಳುಹಿಸಿದೆ.",
+   "en-IN": "Sent to {name}."
+  },
+  "help": {
+   "hi-IN": "क्या आपको अभी मदद चाहिए? मैं {name} को बता सकती हूँ। बहुत ज़रूरी हो तो 112 पर फ़ोन कीजिए।",
+   "kn-IN": "ನಿಮಗೆ ಈಗ ಸಹಾಯ ಬೇಕೇ? ನಾನು {name} ಅವರಿಗೆ ತಿಳಿಸಬಲ್ಲೆ. ತುಂಬಾ ತುರ್ತಾಗಿದ್ದರೆ 112ಕ್ಕೆ ಫೋನ್ ಮಾಡಿ.",
+   "en-IN": "Do you need help now? I can tell {name}. If it is urgent, call 112."
+  },
+  "greeting": {
+   "hi-IN": "नमस्ते {me}। मैं यहीं हूँ।",
+   "kn-IN": "ನಮಸ್ಕಾರ {me}. ನಾನು ಇಲ್ಲೇ ಇದ್ದೇನೆ.",
+   "en-IN": "Hello {me}. I'm right here."
+  },
+  "which": {
+   "hi-IN": "क्या आप कुछ पूछ रही हैं, या यह याद रखूँ?",
+   "kn-IN": "ನೀವು ಏನಾದರೂ ಕೇಳುತ್ತಿದ್ದೀರಾ, ಅಥವಾ ಇದನ್ನು ನೆನಪಿಟ್ಟುಕೊಳ್ಳಲೇ?",
+   "en-IN": "Are you asking me something, or shall I remember this?"
+  },
+  "forget": {
+   "hi-IN": "जो बात हटानी हो, उसे सूची में दबाइए।",
+   "kn-IN": "ಯಾವುದನ್ನು ಅಳಿಸಬೇಕೋ ಅದನ್ನು ಪಟ್ಟಿಯಲ್ಲಿ ಒತ್ತಿ.",
+   "en-IN": "Tap the memory you want removed in the list."
+  },
+  "pin_offer": {
+   "hi-IN": "यह आपने कई बार पूछा है। क्या इसे सामने लगा दूँ?",
+   "kn-IN": "ಇದನ್ನು ನೀವು ಹಲವು ಬಾರಿ ಕೇಳಿದ್ದೀರಿ. ಇದನ್ನು ಮುಂದೆ ಕಾಣುವಂತೆ ಇಡಲೇ?",
+   "en-IN": "You've asked this a few times. Shall I keep it where you can see it?"
+  },
+  "fall_ask": {
+   "hi-IN": "{me}, लगता है आप गिर गई हैं। क्या आप उठ सकती हैं?",
+   "kn-IN": "{me}, ನೀವು ಬಿದ್ದಂತೆ ಕಾಣುತ್ತಿದೆ. ನೀವು ಏಳಬಲ್ಲಿರಾ?",
+   "en-IN": "{me}, it looked like you may have fallen. Can you get up?"
+  },
+  "fall_ok": {
+   "hi-IN": "ठीक है {me}। मैं यहीं हूँ।",
+   "kn-IN": "ಸರಿ {me}. ನಾನು ಇಲ್ಲೇ ಇದ್ದೇನೆ.",
+   "en-IN": "Good, {me}. I'm right here if you need me."
+  },
+  "fall_family": {
+   "hi-IN": "मैंने {name} को बता दिया है। ज़रूरत हो तो 112 पर फ़ोन कीजिए।",
+   "kn-IN": "ನಾನು {name} ಅವರಿಗೆ ತಿಳಿಸಿದ್ದೇನೆ. ಅಗತ್ಯವಿದ್ದರೆ 112ಕ್ಕೆ ಫೋನ್ ಮಾಡಿ.",
+   "en-IN": "I have told {name}. If you need to, call 112."
+  }
+ }
+}

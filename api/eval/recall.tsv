@@ -1,0 +1,235 @@
+# Drafted by AI (Claude) on 16 Dec 2026, before any Param 2 score was seen. Checked by: nobody yet.
+# M  id  language  text            a memory (t.. have questions; d.. are distractors, some deliberately close)
+# Q  id  language  text            a question whose answer is that memory; id "-" means no memory answers it
+# U  id  language  old  new        the same fact, updated
+# Languages: hi Hindi, kn Kannada, en English, hl romanised Hindi (Hinglish)
+M	t01	en	The spare house key is with Mrs. Iyer on the first floor.
+M	t02	kn	ಗ್ಯಾಸ್ ಪುಸ್ತಕ ಫ್ರಿಜ್ ಮೇಲಿನ ಡಬ್ಬಿಯಲ್ಲಿದೆ.
+M	t03	hi	बैंक की पासबुक मेरी साड़ियों के नीचे रखी है।
+M	t04	en	The plumber is Salim, and he only comes on Sundays.
+M	t05	hi	मेरी छोटी बहन विमला नागपुर में रहती है।
+M	t06	en	Aarav's school annual day is on the tenth of January.
+M	t07	kn	ಹಾಲಿನವನು ನಾಳೆಯಿಂದ ಒಂದು ವಾರ ಬರುವುದಿಲ್ಲ.
+M	t08	en	Your eye check-up is booked for Thursday at four o'clock.
+M	t09	hi	पूजा की घंटी रसोई की ऊपर वाली शेल्फ़ पर है।
+M	t10	en	The Wi-Fi password is written on the back of the router.
+M	t11	kn	ಅಮ್ಮನ ಹಳೆಯ ಕನ್ನಡಕವನ್ನು ರಿಪೇರಿಗೆ ಕೊಟ್ಟಿದ್ದೇನೆ.
+M	t12	hi	मुझे मूँगफली खाने से खुजली होती है।
+M	t13	en	I paid the electricity bill on Monday.
+M	t14	kn	ಕಸದ ಗಾಡಿ ಬೆಳಿಗ್ಗೆ ಏಳು ಗಂಟೆಗೆ ಬರುತ್ತದೆ.
+M	t15	en	The ambulance membership card is in the side pocket of your handbag.
+M	t16	hi	रमेश जी को दो हज़ार रुपये उधार दिए हैं।
+M	t17	en	Priya changed her phone number. The new one is on the fridge door.
+M	t18	kn	ಟೆರೇಸ್ ಬಾಗಿಲಿನ ಬೀಗ ಕೆಟ್ಟಿದೆ, ಬಳಸಬೇಡಿ.
+M	t19	hi	गरम पानी की थैली मेरे पलंग के नीचे है।
+M	t20	en	The physiotherapist will come home every Tuesday morning.
+M	t21	kn	ದೇವಸ್ಥಾನದ ಪ್ರಸಾದವನ್ನು ಫ್ರಿಜ್‌ನಲ್ಲಿ ಇಟ್ಟಿದ್ದೇನೆ.
+M	t22	hi	मेरी शादी का एल्बम प्रिया अपने साथ ले गई है।
+M	t23	en	Dr. Kulkarni said to stop eating pickles for now.
+M	t24	kn	ಮಕ್ಕಳು ಶುಕ್ರವಾರ ರಾತ್ರಿ ರೈಲಿನಲ್ಲಿ ಹೊರಡುತ್ತಾರೆ.
+M	t25	hi	सर्दी के कंबल स्टोर रूम की पेटी में हैं।
+M	t26	en	The television recharge runs out at the end of this month.
+M	t27	kn	ದರ್ಜಿಗೆ ಎರಡು ಬ್ಲೌಸ್ ಹೊಲಿಯಲು ಕೊಟ್ಟಿದ್ದೇನೆ.
+M	t28	hi	मेरी पेंशन हर महीने की पाँच तारीख़ को आती है।
+M	t29	en	The torch is hanging behind the kitchen door.
+M	t30	kn	ನೀರಿನ ಮೋಟಾರ್ ಸ್ವಿಚ್ ಮೆಟ್ಟಿಲುಗಳ ಕೆಳಗಿದೆ.
+M	d01	en	The car key is in the bowl near the front door.
+M	d02	hi	राशन की दुकान बुधवार को बंद रहती है।
+M	d03	kn	ಅಡುಗೆಮನೆಯ ನಲ್ಲಿ ಸೋರುತ್ತಿದೆ.
+M	d04	en	I kept the house papers in Rahul's cupboard.
+M	d05	hi	मेरे भाई की पोती का नाम अनन्या है।
+M	d06	en	Aarav scored well in his maths test.
+M	d07	kn	ಪೇಪರ್ ಹುಡುಗನಿಗೆ ದುಡ್ಡು ಕೊಡಬೇಕು.
+M	d08	en	The dentist's clinic has moved to the next street.
+M	d09	hi	अगरबत्ती ख़त्म हो गई है।
+M	d10	en	The computer is slow, so please restart it.
+M	d11	kn	ಅಮ್ಮನ ಚಪ್ಪಲಿ ಹೊಸದು ಬೇಕು.
+M	d12	hi	मुझे मीठी चाय पसंद है।
+M	d13	en	The water bill came today. It is on the table.
+M	d14	kn	ಕೆಲಸದವಳು ಇಂದು ತಡವಾಗಿ ಬಂದಳು.
+M	d15	en	The health insurance renewal is due in April.
+M	d16	hi	सब्ज़ी वाले के पचास रुपये बाकी हैं।
+M	d17	en	Rahul has a meeting all day, so call him after six.
+M	d18	kn	ಬಾಲ್ಕನಿಯ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕಿದ್ದೇನೆ.
+M	d19	hi	मेरा तकिया बदलना है।
+M	d20	en	The yoga class in the park starts at six in the morning.
+M	d21	kn	ಅನ್ನ ಮತ್ತು ಸಾಂಬಾರ್ ಮಾಡಿ ಇಟ್ಟಿದ್ದೇನೆ.
+M	d22	hi	नाती की तस्वीर दीवार पर लगा दी है।
+M	d23	en	The doctor wants you to walk for twenty minutes a day.
+M	d24	kn	ಬಸ್ ನಿಲ್ದಾಣ ಈಗ ದೇವಸ್ಥಾನದ ಎದುರು ಇದೆ.
+M	d25	hi	छाता बरामदे में टँगा है।
+M	d26	en	The newspaper subscription has been renewed for a year.
+M	d27	kn	ಒಣಗಿದ ಬಟ್ಟೆಗಳನ್ನು ಮಡಚಿ ಇಟ್ಟಿದ್ದೇನೆ.
+M	d28	hi	बैंक शनिवार को आधे दिन खुला रहता है।
+M	d29	en	The fan in the bedroom makes a noise.
+M	d30	kn	ಲಿಫ್ಟ್ ಇಂದು ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.
+Q	t01	hi	घर की दूसरी चाबी किसके पास है?
+Q	t01	kn	ಮನೆಯ ಇನ್ನೊಂದು ಕೀಲಿ ಯಾರ ಹತ್ತಿರ ಇದೆ?
+Q	t01	en	Who can let us in if we are locked out?
+Q	t01	hl	ghar ki doosri chaabi kiske paas hai?
+Q	t02	hi	गैस की किताब कहाँ है?
+Q	t02	kn	ಗ್ಯಾಸ್ ಬುಕ್ ಎಲ್ಲಿಟ್ಟಿದ್ದೀರಿ?
+Q	t02	en	Where is the gas cylinder booklet?
+Q	t02	hl	gas wali kitab kahan rakhi hai?
+Q	t03	hi	मेरी पासबुक कहाँ रख दी मैंने?
+Q	t03	kn	ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಎಲ್ಲಿದೆ?
+Q	t03	en	Where does she keep her bank passbook?
+Q	t03	hl	bank ki passbook kidhar hai?
+Q	t04	hi	नल ठीक करने वाला किस दिन आता है?
+Q	t04	kn	ಪ್ಲಂಬರ್ ಯಾವ ದಿನ ಬರುತ್ತಾನೆ?
+Q	t04	en	Which day can we get the plumber?
+Q	t04	hl	plumber kis din aata hai?
+Q	t05	hi	विमला कहाँ रहती है?
+Q	t05	kn	ಅಮ್ಮನ ತಂಗಿ ಯಾವ ಊರಿನಲ್ಲಿದ್ದಾರೆ?
+Q	t05	en	What city does her younger sister live in?
+Q	t05	hl	meri chhoti behen kahan rehti hai?
+Q	t06	hi	आरव के स्कूल का कार्यक्रम कब है?
+Q	t06	kn	ಆರವ್ ಶಾಲೆಯ ವಾರ್ಷಿಕೋತ್ಸವ ಯಾವಾಗ?
+Q	t06	en	When is the function at Aarav's school?
+Q	t06	hl	Aarav ke school ka function kab hai?
+Q	t07	hi	दूध वाला क्यों नहीं आया?
+Q	t07	kn	ಹಾಲು ಯಾಕೆ ಬಂದಿಲ್ಲ?
+Q	t07	en	Is the milkman on leave?
+Q	t07	hl	doodh wala kitne din nahi aayega?
+Q	t08	hi	आँखों की जाँच कब होनी है?
+Q	t08	kn	ಕಣ್ಣಿನ ಪರೀಕ್ಷೆ ಯಾವಾಗ?
+Q	t08	en	What time is the eye doctor appointment?
+Q	t08	hl	aankh ke doctor ke paas kab jaana hai?
+Q	t09	hi	पूजा वाली घंटी नहीं मिल रही, कहाँ है?
+Q	t09	kn	ಪೂಜೆಯ ಗಂಟೆ ಎಲ್ಲಿದೆ?
+Q	t09	en	Where is the prayer bell kept?
+Q	t09	hl	pooja ki ghanti kahan rakhi hai?
+Q	t10	hi	इंटरनेट का पासवर्ड कहाँ लिखा है?
+Q	t10	kn	ವೈಫೈ ಪಾಸ್‌ವರ್ಡ್ ಎಲ್ಲಿ ಸಿಗುತ್ತದೆ?
+Q	t10	en	How do I find the internet password?
+Q	t10	hl	wifi ka password kya hai?
+Q	t11	hi	मेरा पुराना चश्मा कहाँ गया?
+Q	t11	kn	ಹಳೆಯ ಕನ್ನಡಕ ಕಾಣಿಸುತ್ತಿಲ್ಲ, ಎಲ್ಲಿದೆ?
+Q	t11	en	What happened to her old spectacles?
+Q	t11	hl	purana chashma kahan hai?
+Q	t12	hi	मुझे किस चीज़ से एलर्जी है?
+Q	t12	kn	ಅಮ್ಮನಿಗೆ ಯಾವ ಆಹಾರ ಆಗುವುದಿಲ್ಲ?
+Q	t12	en	Is there any food she reacts badly to?
+Q	t12	hl	kya khane se khujli hoti hai?
+Q	t13	hi	बिजली का बिल भर दिया क्या?
+Q	t13	kn	ಕರೆಂಟ್ ಬಿಲ್ ಕಟ್ಟಿದ್ದೀರಾ?
+Q	t13	en	Has the power bill been settled?
+Q	t13	hl	bijli ka bill bhara kya?
+Q	t14	hi	कचरे वाली गाड़ी कितने बजे आती है?
+Q	t14	kn	ಕಸ ತೆಗೆದುಕೊಂಡು ಹೋಗುವವರು ಯಾವಾಗ ಬರುತ್ತಾರೆ?
+Q	t14	en	When should I put the rubbish out?
+Q	t14	hl	kachre wali gaadi kab aati hai?
+Q	t15	hi	एम्बुलेंस वाला कार्ड कहाँ है?
+Q	t15	kn	ಆಂಬ್ಯುಲೆನ್ಸ್ ಕಾರ್ಡ್ ಎಲ್ಲಿಟ್ಟಿದ್ದೇವೆ?
+Q	t15	en	Where can I find the ambulance card?
+Q	t15	hl	ambulance ka card kidhar rakha hai?
+Q	t16	hi	मैंने किसको पैसे उधार दिए थे?
+Q	t16	kn	ಅಮ್ಮ ಯಾರಿಗೆ ಸಾಲ ಕೊಟ್ಟಿದ್ದಾರೆ?
+Q	t16	en	Who owes her money?
+Q	t16	hl	Ramesh ji ko kitne paise diye the?
+Q	t17	hi	प्रिया का नया नंबर कहाँ लिखा है?
+Q	t17	kn	ಪ್ರಿಯಾಳ ಹೊಸ ಫೋನ್ ನಂಬರ್ ಎಲ್ಲಿದೆ?
+Q	t17	en	How do I reach Priya on her new number?
+Q	t17	hl	Priya ka naya number kahan hai?
+Q	t18	hi	छत का दरवाज़ा इस्तेमाल कर सकते हैं क्या?
+Q	t18	kn	ಮಹಡಿಯ ಬಾಗಿಲಿಗೆ ಏನಾಗಿದೆ?
+Q	t18	en	What is wrong with the lock upstairs on the roof door?
+Q	t18	hl	chhat ka taala kharab hai kya?
+Q	t19	hi	सिकाई वाली गरम पानी की बोतल कहाँ है?
+Q	t19	kn	ಬಿಸಿನೀರಿನ ಚೀಲ ಎಲ್ಲಿದೆ?
+Q	t19	en	Where is the hot water bag?
+Q	t19	hl	garam paani ki theli kahan hai?
+Q	t20	hi	कसरत कराने वाली किस दिन आती हैं?
+Q	t20	kn	ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಯಾವ ದಿನ ಬರುತ್ತಾರೆ?
+Q	t20	en	What day is physio?
+Q	t20	hl	physiotherapy kab hoti hai?
+Q	t21	hi	मंदिर का प्रसाद कहाँ रखा है?
+Q	t21	kn	ಪ್ರಸಾದ ಎಲ್ಲಿದೆ?
+Q	t21	en	Where did the temple offering go?
+Q	t21	hl	mandir ka prasad kahan hai?
+Q	t22	hi	मेरी शादी की तस्वीरें किसके पास हैं?
+Q	t22	kn	ಮದುವೆಯ ಆಲ್ಬಮ್ ಯಾರ ಹತ್ತಿರ ಇದೆ?
+Q	t22	en	Who took the wedding album?
+Q	t22	hl	shaadi ka album kahan gaya?
+Q	t23	hi	डॉक्टर ने क्या खाने से मना किया है?
+Q	t23	kn	ಡಾಕ್ಟರ್ ಯಾವ ತಿಂಡಿ ಬೇಡ ಎಂದಿದ್ದಾರೆ?
+Q	t23	en	Can she have pickle with her lunch?
+Q	t23	hl	achaar kha sakti hoon kya?
+Q	t24	hi	बच्चे कब निकलेंगे?
+Q	t24	kn	ಮಕ್ಕಳು ಯಾವಾಗ ಹೊರಡುತ್ತಾರೆ?
+Q	t24	en	How are the children travelling, and when?
+Q	t24	hl	bachche kis din train se niklenge?
+Q	t25	hi	ठंड वाले कंबल कहाँ रखे हैं?
+Q	t25	kn	ಚಳಿಗಾಲದ ಹೊದಿಕೆಗಳು ಎಲ್ಲಿವೆ?
+Q	t25	en	Where are the winter blankets stored?
+Q	t25	hl	kambal kis peti mein hain?
+Q	t26	hi	टीवी का रिचार्ज कब तक चलेगा?
+Q	t26	kn	ಟಿವಿ ರೀಚಾರ್ಜ್ ಯಾವಾಗ ಮುಗಿಯುತ್ತದೆ?
+Q	t26	en	When does the TV plan expire?
+Q	t26	hl	tv ka recharge kab khatam hoga?
+Q	t27	hi	मेरे ब्लाउज़ कहाँ हैं?
+Q	t27	kn	ಬ್ಲೌಸ್ ಯಾರಿಗೆ ಕೊಟ್ಟಿದ್ದೀರಿ?
+Q	t27	en	Are her blouses back from stitching?
+Q	t27	hl	blouse darzi ko diye kya?
+Q	t28	hi	पेंशन कब आती है?
+Q	t28	kn	ಪಿಂಚಣಿ ಯಾವ ದಿನ ಬರುತ್ತದೆ?
+Q	t28	en	On what date does her pension get credited?
+Q	t28	hl	pension kis tareekh ko aati hai?
+Q	t29	hi	बत्ती चली गई, टॉर्च कहाँ है?
+Q	t29	kn	ಟಾರ್ಚ್ ಎಲ್ಲಿದೆ?
+Q	t29	en	The lights are out. Where is the flashlight?
+Q	t29	hl	torch kahan tangi hai?
+Q	t30	hi	पानी की मोटर कहाँ से चालू करते हैं?
+Q	t30	kn	ಮೋಟಾರ್ ಎಲ್ಲಿಂದ ಆನ್ ಮಾಡಬೇಕು?
+Q	t30	en	Where do I turn on the water pump?
+Q	t30	hl	paani ki motor ka switch kahan hai?
+Q	-	hi	मेरा पासपोर्ट कहाँ है?
+Q	-	hi	राहुल की शादी की सालगिरह कब है?
+Q	-	hi	कार का बीमा कब ख़त्म होगा?
+Q	-	hi	मेरी सोने की चेन कहाँ रखी है?
+Q	-	hi	मकान का किराया किसने दिया?
+Q	-	hi	माली किस दिन आता है?
+Q	-	hi	मेरा आधार कार्ड कहाँ है?
+Q	-	hi	दाँत के डॉक्टर ने कब बुलाया है?
+Q	-	hi	सिलाई मशीन किसको दी थी?
+Q	-	hi	प्रिया के ससुर का नाम क्या है?
+Q	-	kn	ನನ್ನ ಪಾನ್ ಕಾರ್ಡ್ ಎಲ್ಲಿದೆ?
+Q	-	kn	ಕಾರ್ ಸರ್ವಿಸ್ ಯಾವಾಗ ಮಾಡಿಸಬೇಕು?
+Q	-	kn	ರಾಹುಲ್ ಆಫೀಸ್ ವಿಳಾಸ ಏನು?
+Q	-	kn	ಅಕ್ಕಿ ಎಷ್ಟು ಕೆಜಿ ತಂದಿದ್ದೀರಿ?
+Q	-	kn	ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ ಫೋನ್ ನಂಬರ್ ಏನು?
+Q	-	kn	ಅಮ್ಮನ ಹುಟ್ಟುಹಬ್ಬ ಯಾವಾಗ?
+Q	-	kn	ಚಿನ್ನದ ಬಳೆಗಳು ಎಲ್ಲಿವೆ?
+Q	-	kn	ಮನೆ ಬಾಡಿಗೆ ಕಟ್ಟಿದ್ದೀರಾ?
+Q	-	kn	ರಕ್ತ ಪರೀಕ್ಷೆಯ ವರದಿ ಎಲ್ಲಿದೆ?
+Q	-	kn	ನಾಯಿಗೆ ಊಟ ಹಾಕಿದ್ದೀರಾ?
+Q	-	en	Where is the property tax receipt?
+Q	-	en	When is Rahul's flight?
+Q	-	en	What is her blood group?
+Q	-	en	Who is the electrician we usually call?
+Q	-	en	Did anyone water the neighbour's dog?
+Q	-	en	Where did I put my hearing aid?
+Q	-	en	What is the bank locker number?
+Q	-	en	When is Priya's birthday?
+Q	-	en	How much is the maid's salary?
+Q	-	en	Which shop did the sofa come from?
+Q	-	hl	mera voter card kahan hai?
+Q	-	hl	Rahul ki gaadi ka number kya hai?
+Q	-	hl	blood test ki report kahan hai?
+Q	-	hl	carpenter ko kitne paise dene hain?
+Q	-	hl	Priya ki shaadi kab hui thi?
+Q	-	hl	mera hearing aid kidhar hai?
+Q	-	hl	ghar ka rent diya kya?
+Q	-	hl	mithai kahan se mangwayi thi?
+Q	-	hl	iron kahan rakhi hai?
+Q	-	hl	doctor ki fees kitni hai?
+U	u01	hi	चाबी सुनीता के पास है।	चाबी अब मीना के पास है।
+U	u02	en	Priya is coming on Saturday.	Priya is coming on Sunday instead.
+U	u03	kn	ಔಷಧಿ ಡಬ್ಬ ಮೇಜಿನ ಮೇಲಿದೆ.	ಔಷಧಿ ಡಬ್ಬವನ್ನು ಕಪಾಟಿನಲ್ಲಿ ಇಟ್ಟಿದ್ದೇನೆ.
+U	u04	en	The plumber's number is on the fridge.	The plumber's number is now in the blue diary.
+U	u05	hi	डॉक्टर से मिलने सोमवार को जाना है।	डॉक्टर से मिलना अब बुधवार को है।
+U	u06	en	The umbrella is behind the door.	The umbrella is in the car now.
+U	u07	kn	ಕೆಲಸದವಳು ಬೆಳಿಗ್ಗೆ ಎಂಟಕ್ಕೆ ಬರುತ್ತಾಳೆ.	ಕೆಲಸದವಳು ಈಗ ಹತ್ತು ಗಂಟೆಗೆ ಬರುತ್ತಾಳೆ.
+U	u08	hi	पैसे नीली डिब्बी में हैं।	पैसे अब लाल पर्स में रखे हैं।
+U	u09	en	Aarav's exam is on Monday.	Aarav's exam has moved to Friday.
+U	u10	hi	चश्मा मेज़ पर है।	चश्मा पलंग के पास वाली दराज़ में है।

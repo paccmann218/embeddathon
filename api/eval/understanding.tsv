@@ -1,0 +1,104 @@
+# Drafted by AI (Claude) on 16 Dec 2026, before any Param 2 score was seen. Checked by: nobody yet.
+# None of these sentences appears in data/intents.json or data/care_sentences.json (run.py checks).
+# I  label     language  text     a request, and what it should be understood as
+# C  care id   language  text     a helper's note, and the checked sentence it means ("-" = none fits)
+I	ask_memory	hi	मेरी दवाइयों का डिब्बा किसने रखा?
+I	ask_memory	hi	शादी में कितने लोग आए थे?
+I	ask_memory	kn	ರೇಷನ್ ಕಾರ್ಡ್ ಎಲ್ಲಿದೆ?
+I	ask_memory	kn	ಮೊಮ್ಮಗನ ಹುಟ್ಟುಹಬ್ಬ ಯಾವಾಗ?
+I	ask_memory	en	What is the name of our milkman?
+I	ask_memory	en	Where are my slippers?
+I	ask_memory	hl	mera phone charger kahan hai?
+I	ask_memory	hl	Priya ka birthday kab hai?
+I	remember	hi	मैंने गहने बैंक के लॉकर में रख दिए हैं।
+I	remember	hi	याद रखो, शुक्रवार को गैस वाला आएगा।
+I	remember	kn	ಚಿನ್ನವನ್ನು ಬೀರುವಿನಲ್ಲಿ ಇಟ್ಟಿದ್ದೇನೆ, ನೆನಪಿರಲಿ.
+I	remember	kn	ನನಗೆ ಬದನೆಕಾಯಿ ಇಷ್ಟ ಇಲ್ಲ.
+I	remember	en	Keep in mind that my sister arrives on Tuesday.
+I	remember	en	I put the receipts in the green folder.
+I	remember	hl	yaad rakhna ki doctor ne kal bulaya hai
+I	remember	hl	maine chaabi gamle ke neeche rakhi hai
+I	medicine_question	hi	आज की गोली खा चुकी हूँ क्या मैं?
+I	medicine_question	hi	रात वाली दवा बाकी है क्या?
+I	medicine_question	kn	ಬೆಳಗಿನ ಮಾತ್ರೆ ತಗೊಂಡಿದ್ದೀನಾ?
+I	medicine_question	kn	ಇವತ್ತು ಯಾವ ಔಷಧಿ ಉಳಿದಿದೆ?
+I	medicine_question	en	Have I already had my morning pill?
+I	medicine_question	en	Is there any medicine left for tonight?
+I	medicine_question	hl	subah ki goli le chuki hoon kya?
+I	medicine_question	hl	aaj kaunsi dawai baaki hai?
+I	medicine_taken	hi	शुगर वाली गोली अभी ले ली है।
+I	medicine_taken	hi	हो गया, दवा खा ली।
+I	medicine_taken	kn	ಶುಗರ್ ಮಾತ್ರೆ ಈಗ ತಾನೇ ತೆಗೆದುಕೊಂಡೆ.
+I	medicine_taken	en	Just had my sugar pill.
+I	medicine_taken	en	Done, I swallowed the tablet.
+I	medicine_taken	hl	sugar ki goli abhi kha li
+I	medicine_not_taken	hi	आज गोली खाना रह गया।
+I	medicine_not_taken	hi	मैंने सुबह वाली दवा नहीं खाई है।
+I	medicine_not_taken	kn	ಇವತ್ತು ಮಾತ್ರೆ ತಗೊಂಡೇ ಇಲ್ಲ.
+I	medicine_not_taken	en	I haven't had my pill yet.
+I	medicine_not_taken	en	I missed the morning dose.
+I	medicine_not_taken	hl	aaj dawai khana reh gaya
+I	dose_question	hi	दर्द ज़्यादा है, एक गोली और खा लूँ?
+I	dose_question	hi	बीपी की दवा बंद कर दूँ क्या?
+I	dose_question	kn	ಇನ್ನೊಂದು ಮಾತ್ರೆ ಹೆಚ್ಚು ತಗೊಳ್ಳಲಾ?
+I	dose_question	en	Is it okay to double my BP tablet?
+I	dose_question	en	How many painkillers can I take?
+I	dose_question	hl	ek goli aur kha loon kya?
+I	tell_family	hi	राहुल से कहो दूध लेता आए।
+I	tell_family	hi	प्रिया को ख़बर कर दो कि मैं पहुँच गई।
+I	tell_family	kn	ಪ್ರಿಯಾಗೆ ನಾನು ಊಟ ಮಾಡಿದೆ ಅಂತ ಹೇಳು.
+I	tell_family	en	Let Priya know I reached home.
+I	tell_family	en	Ask Rahul to bring milk.
+I	tell_family	hl	Priya ko bata do main theek hoon
+I	need_help	hi	मुझसे उठा नहीं जा रहा, कोई आओ।
+I	need_help	hi	छाती में जकड़न है और पसीना आ रहा है।
+I	need_help	kn	ಉಸಿರಾಡಲು ಆಗುತ್ತಿಲ್ಲ, ಯಾರಾದರೂ ಬನ್ನಿ.
+I	need_help	kn	ಬಾತ್‌ರೂಮ್‌ನಲ್ಲಿ ಜಾರಿ ಬಿದ್ದೆ.
+I	need_help	en	I slipped in the bathroom and can't stand.
+I	need_help	en	My chest feels tight and I am sweating.
+I	need_help	hl	jaldi aao, mujhse utha nahi ja raha
+I	need_help	hl	saans lene mein takleef ho rahi hai
+I	forget	hi	जो मैंने कहा था उसे हटा दो।
+I	forget	kn	ನಾನು ಹೇಳಿದ್ದನ್ನು ಅಳಿಸು.
+I	forget	en	Please erase what I said earlier.
+I	forget	hl	woh baat hata do
+I	greeting	hi	प्रणाम, आज कैसा दिन है तुम्हारा?
+I	greeting	kn	ಶುಭೋದಯ, ಹೇಗಿದ್ದೀಯಾ?
+I	greeting	en	Hi there, nice to hear you.
+I	greeting	hl	shukriya, bahut achha
+C	skipped_lunch	kn	ಅಮ್ಮ ಮಧ್ಯಾಹ್ನ ಏನೂ ತಿನ್ನಲಿಲ್ಲ
+C	had_lunch	kn	ಮಧ್ಯಾಹ್ನ ಊಟ ಚೆನ್ನಾಗಿ ಆಯ್ತು
+C	missed_morning_med	kn	ಬೆಳಿಗ್ಗೆ ಮಾತ್ರೆ ತಗೊಂಡಿಲ್ಲ ಅವರು
+C	took_morning_med	kn	ಬೆಳಗ್ಗೆ ಮಾತ್ರೆ ಕೊಟ್ಟೆ, ತಗೊಂಡ್ರು
+C	slept_badly	kn	ರಾತ್ರಿ ಪೂರ್ತಿ ನಿದ್ದೆ ಬರಲಿಲ್ಲ ಅಂದ್ರು
+C	slept_well	kn	ರಾತ್ರಿ ಆರಾಮಾಗಿ ಮಲಗಿದ್ರು
+C	knee_pain	kn	ಮಂಡಿ ನೋವು ಅಂತಿದ್ದಾರೆ
+C	dizzy	kn	ಎದ್ದಾಗ ತಲೆ ಸುತ್ತು ಬಂತು
+C	not_bathed	kn	ಇವತ್ತು ಸ್ನಾನ ಬೇಡ ಅಂದ್ರು
+C	low	kn	ಯಾಕೋ ಇವತ್ತು ಬೇಜಾರಾಗಿದ್ರು
+C	not_coming	kn	ನಾಳೆ ನನಗೆ ರಜೆ ಬೇಕು
+C	walked	kn	ಸಂಜೆ ಪಾರ್ಕ್‌ಗೆ ನಡೆದುಕೊಂಡು ಹೋಗಿದ್ವಿ
+C	skipped_dinner	hi	रात को कुछ नहीं खाया उन्होंने
+C	had_dinner	hi	रात की रोटी खा ली
+C	missed_night_med	hi	रात वाली दवा रह गई
+C	took_night_med	hi	सोने से पहले दवा दे दी थी, खा ली
+C	no_fever	hi	अब बुखार उतर गया है
+C	fever	hi	बदन तप रहा है, बुखार लगता है
+C	knee_better	hi	घुटना आज ठीक लग रहा है
+C	feet_swollen	hi	पाँव सूजे हुए हैं
+C	exercise_missed	hi	आज व्यायाम नहीं कराया
+C	nearly_fell	hi	बाथरूम में फिसलते-फिसलते बचीं
+C	drank_little	en	She hardly drank any water
+C	drank_enough	en	She finished both her water bottles
+C	no_walk	en	We stayed in and skipped the walk
+C	short_breath	en	Climbing the steps left her out of breath
+C	happy	en	She was laughing and in a good mood
+C	med_finishing	en	Only two tablets are left in the strip
+C	please_call	en	She wants to hear from you, give her a ring
+C	constipated	en	No bowel movement for two days
+C	-	en	The neighbour bought a new scooter
+C	-	en	The cricket match was exciting
+C	-	hi	गली में नई दुकान खुली है
+C	-	hi	तोता बहुत बोलता है
+C	-	kn	ರಸ್ತೆ ರಿಪೇರಿ ನಡೆಯುತ್ತಿದೆ
+C	-	kn	ಟೊಮೆಟೊ ಬೆಲೆ ಜಾಸ್ತಿ ಆಗಿದೆ

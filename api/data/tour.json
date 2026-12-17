@@ -1,0 +1,26 @@
+{
+ "note": "The guided tour's ready-made sentences. Their Param 2 vectors are recorded with the repo, so the tour runs without a key. Anything else a visitor types needs a live connection. tests/test_tour.py checks these match the website.",
+ "asks": [
+  "गैस की किताब कहाँ रखी है?",
+  "गैस वाली कॉपी किधर है?",
+  "क्या मैंने दवा ले ली?",
+  "दूसरी चाबी किसके पास है?",
+  "प्रिया कब आएगी?",
+  "ನಾನು ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡೆನಾ?",
+  "ಮನೆಯ ಇನ್ನೊಂದು ಕೀಲಿ ಯಾರ ಹತ್ತಿರ ಇದೆ?",
+  "ಪ್ರಿಯಾ ಯಾವಾಗ ಬರುತ್ತಾಳೆ?",
+  "Did I take my tablet?",
+  "Who has the spare key?",
+  "When is Priya coming?"
+ ],
+ "family_asks": [
+  "Did she eat lunch?"
+ ],
+ "answer": {
+  "question": "गैस की किताब कहाँ रखी है?",
+  "text": "In the second kitchen drawer, under the electricity bills."
+ },
+ "helper_notes": [
+  "ಅಮ್ಮ ಮಧ್ಯಾಹ್ನ ಏನೂ ತಿನ್ನಲಿಲ್ಲ"
+ ]
+}

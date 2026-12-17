@@ -1,0 +1,6 @@
+{
+ "recorded_at": "16 December 2026, 21:57 IST",
+ "backend": "event",
+ "model": "param2-embedding",
+ "vector_length": 2048
+}

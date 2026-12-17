@@ -1,0 +1,474 @@
+{
+ "drafted_by": "AI (Claude), for people to check",
+ "checked_by": {
+  "en-IN": null,
+  "hi-IN": null,
+  "kn-IN": null
+ },
+ "sentences": [
+  {
+   "id": "took_morning_med",
+   "topic": "medicine",
+   "opposite": "missed_morning_med",
+   "en-IN": "She took her morning tablets.",
+   "hi-IN": "उन्होंने सुबह की गोलियाँ ले लीं।",
+   "kn-IN": "ಅವರು ಬೆಳಗಿನ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಂಡರು."
+  },
+  {
+   "id": "missed_morning_med",
+   "topic": "medicine",
+   "opposite": "took_morning_med",
+   "en-IN": "She did not take her morning tablets.",
+   "hi-IN": "उन्होंने सुबह की गोलियाँ नहीं लीं।",
+   "kn-IN": "ಅವರು ಬೆಳಗಿನ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಿಲ್ಲ."
+  },
+  {
+   "id": "took_night_med",
+   "topic": "medicine",
+   "opposite": "missed_night_med",
+   "en-IN": "She took her night tablets.",
+   "hi-IN": "उन्होंने रात की गोलियाँ ले लीं।",
+   "kn-IN": "ಅವರು ರಾತ್ರಿಯ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಂಡರು."
+  },
+  {
+   "id": "missed_night_med",
+   "topic": "medicine",
+   "opposite": "took_night_med",
+   "en-IN": "She did not take her night tablets.",
+   "hi-IN": "उन्होंने रात की गोलियाँ नहीं लीं।",
+   "kn-IN": "ಅವರು ರಾತ್ರಿಯ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಿಲ್ಲ."
+  },
+  {
+   "id": "med_finishing",
+   "topic": "medicine",
+   "opposite": null,
+   "en-IN": "Her tablets are about to run out.",
+   "hi-IN": "उनकी गोलियाँ ख़त्म होने वाली हैं।",
+   "kn-IN": "ಅವರ ಮಾತ್ರೆಗಳು ಮುಗಿಯುತ್ತಿವೆ."
+  },
+  {
+   "id": "med_bought",
+   "topic": "medicine",
+   "opposite": null,
+   "en-IN": "New tablets have been bought.",
+   "hi-IN": "नई गोलियाँ आ गई हैं।",
+   "kn-IN": "ಹೊಸ ಮಾತ್ರೆಗಳನ್ನು ತಂದಿದ್ದೇವೆ."
+  },
+  {
+   "id": "ate_well",
+   "topic": "food",
+   "opposite": "ate_little",
+   "en-IN": "She ate well today.",
+   "hi-IN": "आज उन्होंने अच्छे से खाना खाया।",
+   "kn-IN": "ಇಂದು ಅವರು ಚೆನ್ನಾಗಿ ಊಟ ಮಾಡಿದರು."
+  },
+  {
+   "id": "ate_little",
+   "topic": "food",
+   "opposite": "ate_well",
+   "en-IN": "She ate very little today.",
+   "hi-IN": "आज उन्होंने बहुत कम खाना खाया।",
+   "kn-IN": "ಇಂದು ಅವರು ತುಂಬಾ ಕಡಿಮೆ ಊಟ ಮಾಡಿದರು."
+  },
+  {
+   "id": "had_lunch",
+   "topic": "food",
+   "opposite": "skipped_lunch",
+   "en-IN": "She had her lunch.",
+   "hi-IN": "उन्होंने दोपहर का खाना खा लिया।",
+   "kn-IN": "ಅವರು ಮಧ್ಯಾಹ್ನದ ಊಟ ಮಾಡಿದರು."
+  },
+  {
+   "id": "skipped_lunch",
+   "topic": "food",
+   "opposite": "had_lunch",
+   "en-IN": "She did not eat lunch.",
+   "hi-IN": "उन्होंने दोपहर का खाना नहीं खाया।",
+   "kn-IN": "ಅವರು ಮಧ್ಯಾಹ್ನದ ಊಟ ಮಾಡಲಿಲ್ಲ."
+  },
+  {
+   "id": "had_dinner",
+   "topic": "food",
+   "opposite": "skipped_dinner",
+   "en-IN": "She had her dinner.",
+   "hi-IN": "उन्होंने रात का खाना खा लिया।",
+   "kn-IN": "ಅವರು ರಾತ್ರಿಯ ಊಟ ಮಾಡಿದರು."
+  },
+  {
+   "id": "skipped_dinner",
+   "topic": "food",
+   "opposite": "had_dinner",
+   "en-IN": "She did not eat dinner.",
+   "hi-IN": "उन्होंने रात का खाना नहीं खाया।",
+   "kn-IN": "ಅವರು ರಾತ್ರಿಯ ಊಟ ಮಾಡಲಿಲ್ಲ."
+  },
+  {
+   "id": "drank_enough",
+   "topic": "food",
+   "opposite": "drank_little",
+   "en-IN": "She drank enough water today.",
+   "hi-IN": "आज उन्होंने पर्याप्त पानी पिया।",
+   "kn-IN": "ಇಂದು ಅವರು ಸಾಕಷ್ಟು ನೀರು ಕುಡಿದರು."
+  },
+  {
+   "id": "drank_little",
+   "topic": "food",
+   "opposite": "drank_enough",
+   "en-IN": "She drank very little water today.",
+   "hi-IN": "आज उन्होंने बहुत कम पानी पिया।",
+   "kn-IN": "ಇಂದು ಅವರು ತುಂಬಾ ಕಡಿಮೆ ನೀರು ಕುಡಿದರು."
+  },
+  {
+   "id": "vomited",
+   "topic": "food",
+   "opposite": null,
+   "en-IN": "She vomited.",
+   "hi-IN": "उन्हें उल्टी हुई।",
+   "kn-IN": "ಅವರಿಗೆ ವಾಂತಿಯಾಯಿತು."
+  },
+  {
+   "id": "slept_well",
+   "topic": "sleep",
+   "opposite": "slept_badly",
+   "en-IN": "She slept well last night.",
+   "hi-IN": "कल रात वे अच्छी तरह सोईं।",
+   "kn-IN": "ನಿನ್ನೆ ರಾತ್ರಿ ಅವರು ಚೆನ್ನಾಗಿ ನಿದ್ದೆ ಮಾಡಿದರು."
+  },
+  {
+   "id": "slept_badly",
+   "topic": "sleep",
+   "opposite": "slept_well",
+   "en-IN": "She did not sleep well last night.",
+   "hi-IN": "कल रात वे ठीक से नहीं सोईं।",
+   "kn-IN": "ನಿನ್ನೆ ರಾತ್ರಿ ಅವರು ಸರಿಯಾಗಿ ನಿದ್ದೆ ಮಾಡಲಿಲ್ಲ."
+  },
+  {
+   "id": "woke_often",
+   "topic": "sleep",
+   "opposite": null,
+   "en-IN": "She woke up many times at night.",
+   "hi-IN": "वे रात में कई बार उठीं।",
+   "kn-IN": "ಅವರು ರಾತ್ರಿ ಹಲವು ಬಾರಿ ಎದ್ದರು."
+  },
+  {
+   "id": "day_nap",
+   "topic": "sleep",
+   "opposite": null,
+   "en-IN": "She slept in the afternoon.",
+   "hi-IN": "वे दोपहर में सोईं।",
+   "kn-IN": "ಅವರು ಮಧ್ಯಾಹ್ನ ಮಲಗಿದ್ದರು."
+  },
+  {
+   "id": "sleepy_all_day",
+   "topic": "sleep",
+   "opposite": null,
+   "en-IN": "She was sleepy all day.",
+   "hi-IN": "वे दिन भर नींद में रहीं।",
+   "kn-IN": "ಅವರು ದಿನವಿಡೀ ನಿದ್ದೆಗಣ್ಣಿನಲ್ಲಿದ್ದರು."
+  },
+  {
+   "id": "knee_pain",
+   "topic": "pain",
+   "opposite": "knee_better",
+   "en-IN": "Her knee is hurting.",
+   "hi-IN": "उनके घुटने में दर्द है।",
+   "kn-IN": "ಅವರ ಮೊಣಕಾಲು ನೋಯುತ್ತಿದೆ."
+  },
+  {
+   "id": "knee_better",
+   "topic": "pain",
+   "opposite": "knee_pain",
+   "en-IN": "Her knee pain is better today.",
+   "hi-IN": "आज उनके घुटने का दर्द कम है।",
+   "kn-IN": "ಇಂದು ಅವರ ಮೊಣಕಾಲು ನೋವು ಕಡಿಮೆಯಾಗಿದೆ."
+  },
+  {
+   "id": "back_pain",
+   "topic": "pain",
+   "opposite": null,
+   "en-IN": "Her back is hurting.",
+   "hi-IN": "उनकी पीठ में दर्द है।",
+   "kn-IN": "ಅವರ ಬೆನ್ನು ನೋಯುತ್ತಿದೆ."
+  },
+  {
+   "id": "headache",
+   "topic": "pain",
+   "opposite": null,
+   "en-IN": "She has a headache.",
+   "hi-IN": "उनके सिर में दर्द है।",
+   "kn-IN": "ಅವರಿಗೆ ತಲೆನೋವು ಇದೆ."
+  },
+  {
+   "id": "stomach_pain",
+   "topic": "pain",
+   "opposite": null,
+   "en-IN": "Her stomach is hurting.",
+   "hi-IN": "उनके पेट में दर्द है।",
+   "kn-IN": "ಅವರ ಹೊಟ್ಟೆ ನೋಯುತ್ತಿದೆ."
+  },
+  {
+   "id": "no_pain",
+   "topic": "pain",
+   "opposite": null,
+   "en-IN": "She has no pain today.",
+   "hi-IN": "आज उन्हें कोई दर्द नहीं है।",
+   "kn-IN": "ಇಂದು ಅವರಿಗೆ ಯಾವುದೇ ನೋವು ಇಲ್ಲ."
+  },
+  {
+   "id": "dizzy",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "She felt dizzy.",
+   "hi-IN": "उन्हें चक्कर आया।",
+   "kn-IN": "ಅವರಿಗೆ ತಲೆ ತಿರುಗಿತು."
+  },
+  {
+   "id": "fever",
+   "topic": "health",
+   "opposite": "no_fever",
+   "en-IN": "She has a fever.",
+   "hi-IN": "उन्हें बुखार है।",
+   "kn-IN": "ಅವರಿಗೆ ಜ್ವರ ಇದೆ."
+  },
+  {
+   "id": "no_fever",
+   "topic": "health",
+   "opposite": "fever",
+   "en-IN": "She has no fever.",
+   "hi-IN": "उन्हें बुखार नहीं है।",
+   "kn-IN": "ಅವರಿಗೆ ಜ್ವರ ಇಲ್ಲ."
+  },
+  {
+   "id": "cough",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "She is coughing.",
+   "hi-IN": "उन्हें खाँसी है।",
+   "kn-IN": "ಅವರಿಗೆ ಕೆಮ್ಮು ಇದೆ."
+  },
+  {
+   "id": "weak",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "She is feeling weak.",
+   "hi-IN": "उन्हें कमज़ोरी लग रही है।",
+   "kn-IN": "ಅವರಿಗೆ ಸುಸ್ತಾಗುತ್ತಿದೆ."
+  },
+  {
+   "id": "feet_swollen",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "Her feet are swollen.",
+   "hi-IN": "उनके पैरों में सूजन है।",
+   "kn-IN": "ಅವರ ಕಾಲುಗಳು ಊದಿಕೊಂಡಿವೆ."
+  },
+  {
+   "id": "short_breath",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "She gets breathless when she walks.",
+   "hi-IN": "चलने पर उनकी साँस फूलती है।",
+   "kn-IN": "ನಡೆದಾಗ ಅವರಿಗೆ ಉಸಿರು ಕಟ್ಟುತ್ತದೆ."
+  },
+  {
+   "id": "sugar_checked",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "Her sugar was checked today.",
+   "hi-IN": "आज उनकी शुगर जाँची गई।",
+   "kn-IN": "ಇಂದು ಅವರ ಸಕ್ಕರೆ ಪ್ರಮಾಣ ಪರೀಕ್ಷಿಸಲಾಯಿತು."
+  },
+  {
+   "id": "bp_checked",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "Her blood pressure was checked today.",
+   "hi-IN": "आज उनका बीपी नापा गया।",
+   "kn-IN": "ಇಂದು ಅವರ ರಕ್ತದೊತ್ತಡ ಪರೀಕ್ಷಿಸಲಾಯಿತು."
+  },
+  {
+   "id": "constipated",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "She has constipation.",
+   "hi-IN": "उन्हें कब्ज़ है।",
+   "kn-IN": "ಅವರಿಗೆ ಮಲಬದ್ಧತೆ ಇದೆ."
+  },
+  {
+   "id": "loose_motion",
+   "topic": "health",
+   "opposite": null,
+   "en-IN": "She has loose motions.",
+   "hi-IN": "उन्हें दस्त लगे हैं।",
+   "kn-IN": "ಅವರಿಗೆ ಭೇದಿ ಆಗುತ್ತಿದೆ."
+  },
+  {
+   "id": "happy",
+   "topic": "mood",
+   "opposite": "low",
+   "en-IN": "She was cheerful today.",
+   "hi-IN": "आज वे खुश थीं।",
+   "kn-IN": "ಇಂದು ಅವರು ಖುಷಿಯಾಗಿದ್ದರು."
+  },
+  {
+   "id": "low",
+   "topic": "mood",
+   "opposite": "happy",
+   "en-IN": "She was sad today.",
+   "hi-IN": "आज वे उदास थीं।",
+   "kn-IN": "ಇಂದು ಅವರು ಬೇಸರದಲ್ಲಿದ್ದರು."
+  },
+  {
+   "id": "missing_family",
+   "topic": "mood",
+   "opposite": null,
+   "en-IN": "She was missing the family.",
+   "hi-IN": "उन्हें घरवालों की याद आ रही थी।",
+   "kn-IN": "ಅವರಿಗೆ ಮನೆಯವರ ನೆನಪಾಗುತ್ತಿತ್ತು."
+  },
+  {
+   "id": "quiet",
+   "topic": "mood",
+   "opposite": null,
+   "en-IN": "She was quieter than usual.",
+   "hi-IN": "वे रोज़ से ज़्यादा चुप थीं।",
+   "kn-IN": "ಅವರು ಎಂದಿಗಿಂತ ಹೆಚ್ಚು ಮೌನವಾಗಿದ್ದರು."
+  },
+  {
+   "id": "worried",
+   "topic": "mood",
+   "opposite": null,
+   "en-IN": "She seemed worried.",
+   "hi-IN": "वे चिंतित लग रही थीं।",
+   "kn-IN": "ಅವರು ಚಿಂತೆಯಲ್ಲಿದ್ದಂತೆ ಕಾಣಿಸಿತು."
+  },
+  {
+   "id": "had_visitor",
+   "topic": "mood",
+   "opposite": null,
+   "en-IN": "Someone came to visit her.",
+   "hi-IN": "कोई उनसे मिलने आया था।",
+   "kn-IN": "ಯಾರೋ ಅವರನ್ನು ನೋಡಲು ಬಂದಿದ್ದರು."
+  },
+  {
+   "id": "walked",
+   "topic": "movement",
+   "opposite": "no_walk",
+   "en-IN": "She went for a walk.",
+   "hi-IN": "वे टहलने गईं।",
+   "kn-IN": "ಅವರು ವಾಕಿಂಗ್ ಹೋದರು."
+  },
+  {
+   "id": "no_walk",
+   "topic": "movement",
+   "opposite": "walked",
+   "en-IN": "She did not go for a walk.",
+   "hi-IN": "वे टहलने नहीं गईं।",
+   "kn-IN": "ಅವರು ವಾಕಿಂಗ್ ಹೋಗಲಿಲ್ಲ."
+  },
+  {
+   "id": "hard_to_stand",
+   "topic": "movement",
+   "opposite": null,
+   "en-IN": "She finds it hard to stand up.",
+   "hi-IN": "उन्हें उठने में दिक्कत हो रही है।",
+   "kn-IN": "ಅವರಿಗೆ ಎದ್ದು ನಿಲ್ಲಲು ಕಷ್ಟವಾಗುತ್ತಿದೆ."
+  },
+  {
+   "id": "nearly_fell",
+   "topic": "movement",
+   "opposite": null,
+   "en-IN": "She nearly fell.",
+   "hi-IN": "वे गिरते-गिरते बचीं।",
+   "kn-IN": "ಅವರು ಬೀಳುವುದರಲ್ಲಿದ್ದರು."
+  },
+  {
+   "id": "fell",
+   "topic": "movement",
+   "opposite": null,
+   "en-IN": "She fell down.",
+   "hi-IN": "वे गिर गईं।",
+   "kn-IN": "ಅವರು ಬಿದ್ದರು."
+  },
+  {
+   "id": "exercise_done",
+   "topic": "movement",
+   "opposite": "exercise_missed",
+   "en-IN": "She did her exercises.",
+   "hi-IN": "उन्होंने कसरत कर ली।",
+   "kn-IN": "ಅವರು ವ್ಯಾಯಾಮ ಮಾಡಿದರು."
+  },
+  {
+   "id": "exercise_missed",
+   "topic": "movement",
+   "opposite": "exercise_done",
+   "en-IN": "She did not do her exercises.",
+   "hi-IN": "उन्होंने कसरत नहीं की।",
+   "kn-IN": "ಅವರು ವ್ಯಾಯಾಮ ಮಾಡಲಿಲ್ಲ."
+  },
+  {
+   "id": "bathed",
+   "topic": "home",
+   "opposite": "not_bathed",
+   "en-IN": "She had a bath.",
+   "hi-IN": "उन्होंने नहा लिया।",
+   "kn-IN": "ಅವರು ಸ್ನಾನ ಮಾಡಿದರು."
+  },
+  {
+   "id": "not_bathed",
+   "topic": "home",
+   "opposite": "bathed",
+   "en-IN": "She did not have a bath.",
+   "hi-IN": "उन्होंने नहाया नहीं।",
+   "kn-IN": "ಅವರು ಸ್ನಾನ ಮಾಡಲಿಲ್ಲ."
+  },
+  {
+   "id": "doctor_came",
+   "topic": "home",
+   "opposite": null,
+   "en-IN": "The doctor saw her today.",
+   "hi-IN": "आज डॉक्टर ने उन्हें देखा।",
+   "kn-IN": "ಇಂದು ಡಾಕ್ಟರ್ ಅವರನ್ನು ನೋಡಿದರು."
+  },
+  {
+   "id": "leaving_early",
+   "topic": "home",
+   "opposite": null,
+   "en-IN": "I have to leave early today.",
+   "hi-IN": "मुझे आज जल्दी जाना है।",
+   "kn-IN": "ನಾನು ಇಂದು ಬೇಗ ಹೋಗಬೇಕು."
+  },
+  {
+   "id": "not_coming",
+   "topic": "home",
+   "opposite": "coming",
+   "en-IN": "I cannot come tomorrow.",
+   "hi-IN": "मैं कल नहीं आ पाऊँगी।",
+   "kn-IN": "ನಾನು ನಾಳೆ ಬರಲು ಆಗುವುದಿಲ್ಲ."
+  },
+  {
+   "id": "coming",
+   "topic": "home",
+   "opposite": "not_coming",
+   "en-IN": "I will come tomorrow.",
+   "hi-IN": "मैं कल आऊँगी।",
+   "kn-IN": "ನಾನು ನಾಳೆ ಬರುತ್ತೇನೆ."
+  },
+  {
+   "id": "please_call",
+   "topic": "home",
+   "opposite": null,
+   "en-IN": "Please call her today.",
+   "hi-IN": "आज उन्हें फ़ोन कर लीजिए।",
+   "kn-IN": "ಇಂದು ಅವರಿಗೆ ಫೋನ್ ಮಾಡಿ."
+  },
+  {
+   "id": "groceries_needed",
+   "topic": "home",
+   "opposite": null,
+   "en-IN": "We need groceries.",
+   "hi-IN": "घर का राशन लाना है।",
+   "kn-IN": "ಮನೆಗೆ ದಿನಸಿ ತರಬೇಕು."
+  }
+ ]
+}

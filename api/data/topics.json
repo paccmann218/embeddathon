@@ -1,0 +1,37 @@
+{
+ "sleep": [
+  "नींद कैसी आई",
+  "ರಾತ್ರಿ ನಿದ್ದೆ",
+  "how she slept at night"
+ ],
+ "pain": [
+  "शरीर में दर्द",
+  "ದೇಹದಲ್ಲಿ ನೋವು",
+  "aches and pain in the body"
+ ],
+ "food": [
+  "खाना और पानी",
+  "ಊಟ ಮತ್ತು ನೀರು",
+  "eating and drinking"
+ ],
+ "mood": [
+  "मन उदास या खुश",
+  "ಮನಸ್ಸಿನ ಸ್ಥಿತಿ",
+  "feeling sad, worried or cheerful"
+ ],
+ "movement": [
+  "चलना, उठना, गिरना",
+  "ನಡೆಯುವುದು ಮತ್ತು ಬೀಳುವುದು",
+  "walking, standing up or falling"
+ ],
+ "health": [
+  "बुखार, चक्कर, कमज़ोरी",
+  "ಜ್ವರ, ತಲೆ ತಿರುಗುವುದು, ಸುಸ್ತು",
+  "fever, dizziness, weakness or cough"
+ ],
+ "medicine": [
+  "दवाइयाँ और गोलियाँ",
+  "ಔಷಧಿ ಮತ್ತು ಮಾತ್ರೆಗಳು",
+  "medicines and tablets"
+ ]
+}

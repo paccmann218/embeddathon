@@ -1,0 +1,319 @@
+{
+ "note": "Invented people and facts, written for the demo.",
+ "profile": {
+  "name": "Amma",
+  "name_hi": "अम्मा",
+  "name_kn": "ಅಮ್ಮ",
+  "full_name": "Kamala Sharma",
+  "language": "hi-IN",
+  "city": "Bengaluru",
+  "address": "Flat 3B, Shanti Apartments, Indiranagar, Bengaluru"
+ },
+ "members": [
+  {
+   "id": "rahul",
+   "name": "Rahul",
+   "name_hi": "राहुल",
+   "name_kn": "ರಾಹುಲ್",
+   "relation": "son",
+   "role": "child",
+   "order": 1,
+   "city": "Pune",
+   "language": "en-IN",
+   "phone": "+910000000001",
+   "channels": [
+    "whatsapp",
+    "sms",
+    "voice"
+   ]
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "name_hi": "प्रिया",
+   "name_kn": "ಪ್ರಿಯಾ",
+   "relation": "daughter",
+   "role": "child",
+   "order": 2,
+   "city": "Delhi",
+   "language": "en-IN",
+   "phone": "+910000000002",
+   "channels": [
+    "whatsapp",
+    "sms",
+    "voice"
+   ]
+  },
+  {
+   "id": "lakshmi",
+   "name": "Lakshmi",
+   "name_hi": "लक्ष्मी",
+   "name_kn": "ಲಕ್ಷ್ಮಿ",
+   "relation": "helper at home",
+   "role": "helper",
+   "order": 3,
+   "city": "Bengaluru",
+   "language": "kn-IN"
+  }
+ ],
+ "medicines": [
+  {
+   "text": "बीपी की गोली लेना",
+   "medicine_name": "बीपी की गोली",
+   "names": {
+    "hi-IN": "बीपी की गोली",
+    "kn-IN": "ಬಿಪಿ ಮಾತ್ರೆ",
+    "en-IN": "BP tablet"
+   },
+   "dose": "1",
+   "time_hhmm": "09:00"
+  },
+  {
+   "text": "शुगर की गोली लेना",
+   "medicine_name": "शुगर की गोली",
+   "names": {
+    "hi-IN": "शुगर की गोली",
+    "kn-IN": "ಸಕ್ಕರೆ ಕಾಯಿಲೆ ಮಾತ್ರೆ",
+    "en-IN": "Sugar tablet"
+   },
+   "dose": "1",
+   "time_hhmm": "20:00"
+  }
+ ],
+ "memories": [
+  {
+   "said_by": "parent",
+   "visibility": "hers",
+   "category": "other",
+   "days_ago": 21,
+   "language": "hi-IN",
+   "care_id": null,
+   "text": "मेरी सोने की चूड़ियाँ लोहे की अलमारी के ऊपर वाले लॉकर में हैं।"
+  },
+  {
+   "said_by": "parent",
+   "visibility": "hers",
+   "category": "other",
+   "days_ago": 18,
+   "language": "hi-IN",
+   "care_id": null,
+   "text": "मुझे करेला बिल्कुल पसंद नहीं है।"
+  },
+  {
+   "said_by": "parent",
+   "visibility": "hers",
+   "category": "other",
+   "days_ago": 16,
+   "language": "hi-IN",
+   "care_id": null,
+   "text": "सुनीता से पाँच सौ रुपये लेने हैं।"
+  },
+  {
+   "said_by": "parent",
+   "visibility": "hers",
+   "category": "other",
+   "days_ago": 9,
+   "language": "hi-IN",
+   "care_id": null,
+   "text": "मैंने पुराने फ़ोटो का एल्बम दीवान के अंदर रखा है।"
+  },
+  {
+   "said_by": "parent",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 24,
+   "language": "hi-IN",
+   "care_id": null,
+   "text": "घर की दूसरी चाबी सुनीता आंटी के पास है।"
+  },
+  {
+   "said_by": "parent",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 12,
+   "language": "hi-IN",
+   "care_id": null,
+   "text": "मुझे पेनिसिलिन से एलर्जी है।"
+  },
+  {
+   "said_by": "parent",
+   "visibility": "hers",
+   "category": "health",
+   "days_ago": 6,
+   "language": "hi-IN",
+   "care_id": null,
+   "text": "ठंड में सुबह-सुबह घुटना बहुत दुखता है।"
+  },
+  {
+   "said_by": "rahul",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 20,
+   "language": "en-IN",
+   "care_id": null,
+   "text": "The broadband bill is paid until March. The receipt is in the blue file."
+  },
+  {
+   "said_by": "rahul",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 15,
+   "language": "en-IN",
+   "care_id": null,
+   "text": "Your doctor is Dr. Meera Rao at Shanti Clinic, open till 8 in the evening."
+  },
+  {
+   "said_by": "rahul",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 11,
+   "language": "en-IN",
+   "care_id": null,
+   "text": "The TV remote batteries are in the kitchen drawer next to the stove."
+  },
+  {
+   "said_by": "rahul",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 5,
+   "language": "en-IN",
+   "care_id": null,
+   "text": "Aarav's board exams start on the second of March."
+  },
+  {
+   "said_by": "priya",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 14,
+   "language": "en-IN",
+   "care_id": null,
+   "text": "I will come home on Saturday and stay for four days."
+  },
+  {
+   "said_by": "priya",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 8,
+   "language": "en-IN",
+   "care_id": null,
+   "text": "Your new spectacles are on the shelf beside the bed."
+  },
+  {
+   "said_by": "priya",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 3,
+   "language": "en-IN",
+   "care_id": null,
+   "text": "The geyser switch is the red one outside the bathroom. Turn it off after your bath."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 10,
+   "language": "kn-IN",
+   "care_id": null,
+   "text": "ಪಕ್ಕದ ಮನೆಯವರು ಛತ್ರಿ ವಾಪಸ್ ಕೊಟ್ಟಿದ್ದಾರೆ. ಬಾಗಿಲ ಹಿಂದೆ ಇಟ್ಟಿದ್ದೇನೆ."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 4,
+   "language": "kn-IN",
+   "care_id": null,
+   "text": "ಹಾಲಿನವನಿಗೆ ಈ ತಿಂಗಳ ದುಡ್ಡು ಕೊಟ್ಟಿದ್ದೇನೆ."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "other",
+   "days_ago": 2,
+   "language": "kn-IN",
+   "care_id": null,
+   "text": "ಅಕ್ಕಿ ಡಬ್ಬ ಅಡುಗೆಮನೆಯ ಕೆಳಗಿನ ಕಪಾಟಿನಲ್ಲಿದೆ."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 13,
+   "language": "kn-IN",
+   "care_id": "knee_pain",
+   "text": "ಅವರ ಮೊಣಕಾಲು ನೋಯುತ್ತಿದೆ."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 11,
+   "language": "kn-IN",
+   "care_id": "slept_badly",
+   "text": "ನಿನ್ನೆ ರಾತ್ರಿ ಅವರು ಸರಿಯಾಗಿ ನಿದ್ದೆ ಮಾಡಲಿಲ್ಲ."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 10,
+   "language": "kn-IN",
+   "care_id": "ate_little",
+   "text": "ಇಂದು ಅವರು ತುಂಬಾ ಕಡಿಮೆ ಊಟ ಮಾಡಿದರು."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 7,
+   "language": "kn-IN",
+   "care_id": "knee_pain",
+   "text": "ಅವರ ಮೊಣಕಾಲು ನೋಯುತ್ತಿದೆ."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 6,
+   "language": "kn-IN",
+   "care_id": "walked",
+   "text": "ಅವರು ವಾಕಿಂಗ್ ಹೋದರು."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 5,
+   "language": "kn-IN",
+   "care_id": "missing_family",
+   "text": "ಅವರಿಗೆ ಮನೆಯವರ ನೆನಪಾಗುತ್ತಿತ್ತು."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 3,
+   "language": "kn-IN",
+   "care_id": "slept_badly",
+   "text": "ನಿನ್ನೆ ರಾತ್ರಿ ಅವರು ಸರಿಯಾಗಿ ನಿದ್ದೆ ಮಾಡಲಿಲ್ಲ."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 2,
+   "language": "kn-IN",
+   "care_id": "dizzy",
+   "text": "ಅವರಿಗೆ ತಲೆ ತಿರುಗಿತು."
+  },
+  {
+   "said_by": "lakshmi",
+   "visibility": "shared",
+   "category": "health",
+   "days_ago": 1,
+   "language": "kn-IN",
+   "care_id": "ate_well",
+   "text": "ಇಂದು ಅವರು ಚೆನ್ನಾಗಿ ಊಟ ಮಾಡಿದರು."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+local.properties
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+# web
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+# watch
+.gradle/
+build/
+# runtime
+api/var/
+*.log

@@ -1,0 +1,829 @@
+{
+ "recorded_at": "16 December 2026, 21:57 IST",
+ "backend": "event",
+ "model": "param2-embedding",
+ "vector_length": 2048,
+ "cutoffs": {
+  "answer": 0.71,
+  "maybe": 0.61,
+  "lead": 0.1,
+  "same_topic": 0.781,
+  "same_question": 0.631,
+  "intent": 0.145,
+  "intent_margin": 0.055,
+  "care": 0.66,
+  "topic": 0.613,
+  "calibrated": true,
+  "note": "chosen on the development half by eval/run.py"
+ },
+ "param2": {
+  "first": {
+   "n": 60,
+   "value": 0.8833333333333333,
+   "low": 0.8,
+   "high": 0.9666666666666667
+  },
+  "top3": {
+   "n": 60,
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  },
+  "answered_right": {
+   "n": 60,
+   "value": 0.55,
+   "low": 0.4166666666666667,
+   "high": 0.6833333333333333
+  },
+  "answered_wrong": {
+   "n": 60,
+   "value": 0.016666666666666666,
+   "low": 0.0,
+   "high": 0.05
+  },
+  "asked_her_to_pick": {
+   "n": 60,
+   "value": 0.31666666666666665,
+   "low": 0.2,
+   "high": 0.43333333333333335
+  },
+  "said_unknown": {
+   "n": 60,
+   "value": 0.11666666666666667,
+   "low": 0.05,
+   "high": 0.2
+  },
+  "no_answer_refused": {
+   "n": 20,
+   "value": 0.95,
+   "low": 0.85,
+   "high": 1.0
+  },
+  "by_language": {
+   "en>en": {
+    "n": 6,
+    "value": 0.8333333333333334,
+    "low": 0.5,
+    "high": 1.0
+   },
+   "en>hi": {
+    "n": 5,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "en>kn": {
+    "n": 4,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "hi>en": {
+    "n": 6,
+    "value": 0.8333333333333334,
+    "low": 0.5,
+    "high": 1.0
+   },
+   "hi>hi": {
+    "n": 5,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "hi>kn": {
+    "n": 4,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "hl>en": {
+    "n": 6,
+    "value": 0.8333333333333334,
+    "low": 0.5,
+    "high": 1.0
+   },
+   "hl>hi": {
+    "n": 5,
+    "value": 0.8,
+    "low": 0.4,
+    "high": 1.0
+   },
+   "hl>kn": {
+    "n": 4,
+    "value": 0.5,
+    "low": 0.0,
+    "high": 1.0
+   },
+   "kn>en": {
+    "n": 6,
+    "value": 0.8333333333333334,
+    "low": 0.5,
+    "high": 1.0
+   },
+   "kn>hi": {
+    "n": 5,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "kn>kn": {
+    "n": 4,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "failures": [
+   {
+    "question": "बत्ती चली गई, टॉर्च कहाँ है?",
+    "shown": "अगरबत्ती ख़त्म हो गई है।",
+    "score": 0.776
+   },
+   {
+    "question": "कार का बीमा कब ख़त्म होगा?",
+    "shown": "The health insurance renewal is due in April.",
+    "score": 0.689
+   }
+  ]
+ },
+ "words": {
+  "first": {
+   "n": 60,
+   "value": 0.21666666666666667,
+   "low": 0.11666666666666667,
+   "high": 0.3333333333333333
+  },
+  "top3": {
+   "n": 60,
+   "value": 0.23333333333333334,
+   "low": 0.13333333333333333,
+   "high": 0.35
+  },
+  "by_language": {
+   "en>en": {
+    "n": 6,
+    "value": 0.3333333333333333,
+    "low": 0.0,
+    "high": 0.6666666666666666
+   },
+   "en>hi": {
+    "n": 5,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "en>kn": {
+    "n": 4,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "hi>en": {
+    "n": 6,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "hi>hi": {
+    "n": 5,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "hi>kn": {
+    "n": 4,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "hl>en": {
+    "n": 6,
+    "value": 0.6666666666666666,
+    "low": 0.3333333333333333,
+    "high": 1.0
+   },
+   "hl>hi": {
+    "n": 5,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "hl>kn": {
+    "n": 4,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "kn>en": {
+    "n": 6,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "kn>hi": {
+    "n": 5,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "kn>kn": {
+    "n": 4,
+    "value": 0.5,
+    "low": 0.0,
+    "high": 1.0
+   }
+  }
+ },
+ "requests": {
+  "right": {
+   "n": 40,
+   "value": 0.775,
+   "low": 0.65,
+   "high": 0.9
+  },
+  "wrong": {
+   "n": 40,
+   "value": 0.1,
+   "low": 0.025,
+   "high": 0.2
+  },
+  "asked_her": {
+   "n": 40,
+   "value": 0.125,
+   "low": 0.025,
+   "high": 0.225
+  },
+  "help_offered": {
+   "n": 4,
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  },
+  "taken_and_not_taken_swapped": {
+   "n": 8,
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "failures": [
+   {
+    "said": "मेरी दवाइयों का डिब्बा किसने रखा?",
+    "meant": "ask_memory",
+    "understood": "medicine_question"
+   },
+   {
+    "said": "yaad rakhna ki doctor ne kal bulaya hai",
+    "meant": "remember",
+    "understood": "ask_memory"
+   },
+   {
+    "said": "subah ki goli le chuki hoon kya?",
+    "meant": "medicine_question",
+    "understood": "dose_question"
+   },
+   {
+    "said": "sugar ki goli abhi kha li",
+    "meant": "medicine_taken",
+    "understood": "dose_question"
+   }
+  ]
+ },
+ "notes": {
+  "first": {
+   "n": 15,
+   "value": 0.7333333333333333,
+   "low": 0.5333333333333333,
+   "high": 0.9333333333333333
+  },
+  "offered": {
+   "n": 15,
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  },
+  "opposite_ranked_first": {
+   "n": 14,
+   "value": 0.21428571428571427,
+   "low": 0.0,
+   "high": 0.42857142857142855
+  },
+  "unrelated_refused": {
+   "n": 3,
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  }
+ },
+ "sizes": {
+  "2048": {
+   "first": {
+    "n": 60,
+    "value": 0.8833333333333333,
+    "low": 0.8,
+    "high": 0.9666666666666667
+   },
+   "top3": {
+    "n": 60,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "answered_right": {
+    "n": 60,
+    "value": 0.55,
+    "low": 0.4166666666666667,
+    "high": 0.6833333333333333
+   },
+   "answered_wrong": {
+    "n": 60,
+    "value": 0.016666666666666666,
+    "low": 0.0,
+    "high": 0.05
+   },
+   "asked_her_to_pick": {
+    "n": 60,
+    "value": 0.31666666666666665,
+    "low": 0.2,
+    "high": 0.43333333333333335
+   },
+   "said_unknown": {
+    "n": 60,
+    "value": 0.11666666666666667,
+    "low": 0.05,
+    "high": 0.2
+   },
+   "no_answer_refused": {
+    "n": 20,
+    "value": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "by_language": {
+    "en>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "en>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "en>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hi>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "hi>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hi>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hl>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "hl>hi": {
+     "n": 5,
+     "value": 0.8,
+     "low": 0.4,
+     "high": 1.0
+    },
+    "hl>kn": {
+     "n": 4,
+     "value": 0.5,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "kn>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "kn>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "kn>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "failures": [
+    {
+     "question": "बत्ती चली गई, टॉर्च कहाँ है?",
+     "shown": "अगरबत्ती ख़त्म हो गई है।",
+     "score": 0.776
+    },
+    {
+     "question": "कार का बीमा कब ख़त्म होगा?",
+     "shown": "The health insurance renewal is due in April.",
+     "score": 0.689
+    }
+   ]
+  },
+  "1024": {
+   "first": {
+    "n": 60,
+    "value": 0.8666666666666667,
+    "low": 0.7666666666666667,
+    "high": 0.95
+   },
+   "top3": {
+    "n": 60,
+    "value": 0.9833333333333333,
+    "low": 0.95,
+    "high": 1.0
+   },
+   "answered_right": {
+    "n": 60,
+    "value": 0.5,
+    "low": 0.36666666666666664,
+    "high": 0.6333333333333333
+   },
+   "answered_wrong": {
+    "n": 60,
+    "value": 0.016666666666666666,
+    "low": 0.0,
+    "high": 0.05
+   },
+   "asked_her_to_pick": {
+    "n": 60,
+    "value": 0.3,
+    "low": 0.18333333333333332,
+    "high": 0.4166666666666667
+   },
+   "said_unknown": {
+    "n": 60,
+    "value": 0.18333333333333332,
+    "low": 0.1,
+    "high": 0.2833333333333333
+   },
+   "no_answer_refused": {
+    "n": 20,
+    "value": 0.95,
+    "low": 0.85,
+    "high": 1.0
+   },
+   "by_language": {
+    "en>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "en>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "en>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hi>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "hi>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hi>kn": {
+     "n": 4,
+     "value": 0.75,
+     "low": 0.25,
+     "high": 1.0
+    },
+    "hl>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "hl>hi": {
+     "n": 5,
+     "value": 0.8,
+     "low": 0.4,
+     "high": 1.0
+    },
+    "hl>kn": {
+     "n": 4,
+     "value": 0.5,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "kn>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "kn>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "kn>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "failures": [
+    {
+     "question": "बत्ती चली गई, टॉर्च कहाँ है?",
+     "shown": "अगरबत्ती ख़त्म हो गई है।",
+     "score": 0.765
+    },
+    {
+     "question": "कार का बीमा कब ख़त्म होगा?",
+     "shown": "The health insurance renewal is due in April.",
+     "score": 0.691
+    }
+   ]
+  },
+  "512": {
+   "first": {
+    "n": 60,
+    "value": 0.8833333333333333,
+    "low": 0.8,
+    "high": 0.95
+   },
+   "top3": {
+    "n": 60,
+    "value": 0.9666666666666667,
+    "low": 0.9166666666666666,
+    "high": 1.0
+   },
+   "answered_right": {
+    "n": 60,
+    "value": 0.38333333333333336,
+    "low": 0.26666666666666666,
+    "high": 0.5004166666666682
+   },
+   "answered_wrong": {
+    "n": 60,
+    "value": 0.016666666666666666,
+    "low": 0.0,
+    "high": 0.05
+   },
+   "asked_her_to_pick": {
+    "n": 60,
+    "value": 0.5333333333333333,
+    "low": 0.4,
+    "high": 0.65
+   },
+   "said_unknown": {
+    "n": 60,
+    "value": 0.06666666666666667,
+    "low": 0.016666666666666666,
+    "high": 0.13333333333333333
+   },
+   "no_answer_refused": {
+    "n": 20,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "by_language": {
+    "en>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "en>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "en>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hi>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "hi>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hi>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hl>en": {
+     "n": 6,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hl>hi": {
+     "n": 5,
+     "value": 0.8,
+     "low": 0.4,
+     "high": 1.0
+    },
+    "hl>kn": {
+     "n": 4,
+     "value": 0.5,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "kn>en": {
+     "n": 6,
+     "value": 0.6666666666666666,
+     "low": 0.3333333333333333,
+     "high": 1.0
+    },
+    "kn>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "kn>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "failures": [
+    {
+     "question": "बत्ती चली गई, टॉर्च कहाँ है?",
+     "shown": "अगरबत्ती ख़त्म हो गई है।",
+     "score": 0.736
+    }
+   ]
+  },
+  "256": {
+   "first": {
+    "n": 60,
+    "value": 0.8666666666666667,
+    "low": 0.7666666666666667,
+    "high": 0.95
+   },
+   "top3": {
+    "n": 60,
+    "value": 0.9666666666666667,
+    "low": 0.9166666666666666,
+    "high": 1.0
+   },
+   "answered_right": {
+    "n": 60,
+    "value": 0.4666666666666667,
+    "low": 0.3333333333333333,
+    "high": 0.6
+   },
+   "answered_wrong": {
+    "n": 60,
+    "value": 0.016666666666666666,
+    "low": 0.0,
+    "high": 0.05
+   },
+   "asked_her_to_pick": {
+    "n": 60,
+    "value": 0.36666666666666664,
+    "low": 0.25,
+    "high": 0.48333333333333334
+   },
+   "said_unknown": {
+    "n": 60,
+    "value": 0.15,
+    "low": 0.06666666666666667,
+    "high": 0.25
+   },
+   "no_answer_refused": {
+    "n": 20,
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "by_language": {
+    "en>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "en>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "en>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hi>en": {
+     "n": 6,
+     "value": 0.8333333333333334,
+     "low": 0.5,
+     "high": 1.0
+    },
+    "hi>hi": {
+     "n": 5,
+     "value": 0.8,
+     "low": 0.4,
+     "high": 1.0
+    },
+    "hi>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hl>en": {
+     "n": 6,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "hl>hi": {
+     "n": 5,
+     "value": 0.8,
+     "low": 0.4,
+     "high": 1.0
+    },
+    "hl>kn": {
+     "n": 4,
+     "value": 0.5,
+     "low": 0.0,
+     "high": 1.0
+    },
+    "kn>en": {
+     "n": 6,
+     "value": 0.6666666666666666,
+     "low": 0.3333333333333333,
+     "high": 1.0
+    },
+    "kn>hi": {
+     "n": 5,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    },
+    "kn>kn": {
+     "n": 4,
+     "value": 1.0,
+     "low": 1.0,
+     "high": 1.0
+    }
+   },
+   "failures": [
+    {
+     "question": "बत्ती चली गई, टॉर्च कहाँ है?",
+     "shown": "अगरबत्ती ख़त्म हो गई है।",
+     "score": 0.717
+    }
+   ]
+  }
+ }
+}
