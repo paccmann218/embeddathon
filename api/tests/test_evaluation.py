@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from eval import run
+from eval.keywords import KeywordSearch
 
 
 @pytest.fixture(scope="module")
@@ -51,3 +52,16 @@ async def test_the_whole_report_runs_and_is_repeatable(data, model, tmp_path, mo
     assert first["param2"]["first"]["value"] == 1.0  # the stand-in was told every answer
     text = run.report(first)
     assert "Right memory first" in text and "no data" not in text
+
+
+def test_keyword_search_finds_shared_words_and_nothing_else():
+    engine = KeywordSearch(
+        [
+            {"id": "a", "text": "The spare key is with Mrs. Iyer."},
+            {"id": "b", "text": "The key to the shed is lost. Ask for the shed key."},
+            {"id": "c", "text": "घर की चाबी"},
+        ]
+    )
+    assert [m["id"] for m in engine.search("Where is the shed key?")] == ["b", "a"]
+    assert engine.search("दूसरी चाबी कहाँ है?")[0]["id"] == "c"
+    assert engine.search("When is dinner?") == []

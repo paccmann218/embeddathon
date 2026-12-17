@@ -36,7 +36,7 @@ def _b(key: str) -> bool:
 # ---- Param 2 Embedding ------------------------------------------------------------------------
 PARAM2_API_KEY = _s("PARAM2_API_KEY")
 PARAM2_BASE_URL = _s("PARAM2_BASE_URL").rstrip("/")
-PARAM2_MODEL = _s("PARAM2_MODEL")
+PARAM2_MODEL = _s("PARAM2_MODEL", "param2-embedding")
 # "event" is the hackathon API, "self" is our own copy of the same open weights. Label only: both
 # speak the same protocol, and the label is shown to users on the model-calls page.
 PARAM2_BACKEND = _s("PARAM2_BACKEND", "event")

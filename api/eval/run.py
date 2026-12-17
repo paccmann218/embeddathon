@@ -26,6 +26,8 @@ import config
 import emergency
 from care import notes, visit_sheet
 from core import clock
+from eval import queries
+from eval.keywords import KeywordSearch
 from memory import calibration, rank, recall, store
 from param2.client import Param2Client, VectorCache, get_client, shorten
 from understand import intents
@@ -299,6 +301,30 @@ def score_words(data: Data) -> dict[str, Any]:
     return {"first": share(first), "top3": share(top3), "by_language": {k: share(f) for k, f in sorted(pairs.items())}}
 
 
+def score_keywords(data: Data) -> dict[str, Any]:
+    """Standard keyword search (eval/keywords.py), which shows its best match whenever a word is shared."""
+    engine = KeywordSearch(data.memories)
+    language_of = {m["id"]: m["language"] for m in data.memories}
+    first, top3, nothing, refused, pairs = [], [], [], [], defaultdict(list)
+    for q in data.half(data.questions, "test"):
+        ids = [m["id"] for m in engine.search(q["text"])]
+        if not q["answer"]:
+            refused.append(not ids)
+            continue
+        first.append(ids[:1] == [q["answer"]])
+        top3.append(q["answer"] in ids[:3])
+        nothing.append(not ids)
+        pairs[f"{q['language']}>{language_of[q['answer']]}"].append(first[-1])
+    return {
+        "first": share(first),
+        "top3": share(top3),
+        "answered_wrong": share([not right and not none for right, none in zip(first, nothing, strict=True)]),
+        "said_unknown": share(nothing),
+        "no_answer_refused": share(refused),
+        "by_language": {k: share(f) for k, f in sorted(pairs.items())},
+    }
+
+
 def score_requests(data: Data, v: Vectors, cut: calibration.CutOffs) -> dict[str, Any]:
     labels = [label for label, group in intents.examples().items() for _ in group]
     right, wrong, asked, help_seen, medicine_flips, failures = [], [], [], [], [], []
@@ -362,6 +388,7 @@ def pct(s: dict[str, Any], interval: bool = True) -> str:
 
 def report(r: dict[str, Any]) -> str:
     p, w, q, c, cut = r["param2"], r["words"], r["requests"], r["notes"], r["cutoffs"]
+    k = r["keywords"]
     flows = sorted({*p["by_language"], *w["by_language"]})
     lines = [
         "# Evaluation",
@@ -386,6 +413,21 @@ def report(r: dict[str, Any]) -> str:
         f"| “Is it one of these?” | {pct(p['asked_her_to_pick'])} |",
         f"| “Nobody has told me”, although someone had | {pct(p['said_unknown'])} |",
         f"| A wrong memory | {pct(p['answered_wrong'])} |",
+        "",
+        "## Compared with keyword search",
+        "",
+        "The same questions and notes, given to BM25, the formula behind most keyword search engines, with its usual settings. "
+        "It shows its best match whenever a word is shared.",
+        "",
+        "| Measure | Param 2 | Keyword search (BM25) |",
+        "|---|---|---|",
+        f"| Right note ranked first | {pct(p['first'])} | {pct(k['first'])} |",
+        f"| Right note in the top three | {pct(p['top3'])} | {pct(k['top3'])} |",
+        f"| A wrong note shown to her | {pct(p['answered_wrong'])} | {pct(k['answered_wrong'])} |",
+        f"| Nothing shown, although someone had told it | {pct(p['said_unknown'])} | {pct(k['said_unknown'])} |",
+        f"| No answer existed, and it didn't show one | {pct(p['no_answer_refused'])} | {pct(k['no_answer_refused'])} |",
+        "",
+        "Every question, with what each method returned, is in [TEST_QUERIES.md](TEST_QUERIES.md).",
         "",
         "## Search, by language",
         "",
@@ -514,6 +556,11 @@ async def record(data: Data) -> None:
     )
 
 
+async def write_queries(data: Data, results: dict[str, Any]) -> None:
+    v = Vectors(await fetch(recorded_only(), data), results["vector_length"])
+    queries.write(data, v, calibration.CutOffs(**results["cutoffs"]))
+
+
 async def score(data: Data) -> dict[str, Any]:
     full = await fetch(recorded_only(), data)
     length = full["memories"].shape[1]
@@ -529,6 +576,7 @@ async def score(data: Data) -> dict[str, Any]:
         "cutoffs": asdict(replace(cut)),
         "param2": score_recall(data, v, cut),
         "words": score_words(data),
+        "keywords": score_keywords(data),
         "requests": score_requests(data, v, cut),
         "notes": score_notes(data, v, cut),
         "sizes": sizes,
@@ -546,10 +594,11 @@ def main() -> None:
     RESULTS.write_text(json.dumps(results, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     calibration.PATH.write_text(json.dumps(results["cutoffs"], indent=1) + "\n", encoding="utf-8", newline="\n")
     REPORT.write_text(report(results), encoding="utf-8", newline="\n")
+    asyncio.run(write_queries(data, results))
     p = results["param2"]
     print(f"right memory first: {pct(p['first'])}   word matching: {pct(results['words']['first'])}")
     print(f"wrong memory shown: {pct(p['answered_wrong'])}   said 'I don't know' when it should: {pct(p['no_answer_refused'])}")
-    print(f"written: {REPORT.name}, eval/results.json, data/calibration.json")
+    print(f"written: {REPORT.name}, {queries.PAGE.name}, eval/test_queries.csv, eval/results.json, data/calibration.json")
 
 
 if __name__ == "__main__":

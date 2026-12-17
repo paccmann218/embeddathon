@@ -15,7 +15,7 @@ Please use invented names and facts in issues, tests and screenshots. Never post
 
 ## Set up
 
-Follow the [Quick start](README.md#quick-start), then install the development tools:
+Follow the [steps to run it](README.md#how-to-run-it), then install the development tools:
 
 ```bash
 cd api

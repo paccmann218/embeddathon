@@ -6,10 +6,12 @@ tests/test_docs.py fails if either page is out of date.
 
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 
-from eval.run import RESULTS, pct
+from eval import queries
+from eval.run import RESULTS, Data, pct
 from param2.purposes import PURPOSES
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -89,17 +91,17 @@ def found_first(result: dict) -> dict[str, tuple[int, int]]:
 def chart() -> str:
     """The same two rows of numbers as the results table, drawn."""
     r, ink = json.loads(RESULTS.read_text(encoding="utf-8")), INK
-    param2, words = found_first(r["param2"]), found_first(r["words"])
+    param2, words = found_first(r["param2"]), found_first(r["keywords"])
     left, full, band, top = 240, 520, 62, 70
     height = top + band * len(param2) + 12
-    said = "; ".join(f"{n}: Param 2 {a}, word matching {words[n][0]}, of {total}" for n, (a, total) in param2.items())
+    said = "; ".join(f"{n}: Param 2 {a}, keyword search {words[n][0]}, of {total}" for n, (a, total) in param2.items())
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" role="img" '
         f'aria-label="Share of questions where the right note ranked first. {said}" '
         'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif">',
         f'<rect x=".5" y=".5" width="839" height="{height - 1}" rx="12" fill="{ink["card"]}" stroke="{ink["axis"]}"/>',
     ]
-    for x, name, colour in ((left, "Param 2 Embedding", ink["param2"]), (left + 178, "Word matching", ink["words"])):
+    for x, name, colour in ((left, "Param 2 Embedding", ink["param2"]), (left + 178, "Keyword search (BM25)", ink["words"])):
         out.append(f'<rect x="{x}" y="23" width="12" height="12" rx="3" fill="{colour}"/>')
         out.append(f'<text x="{x + 20}" y="34" font-size="14" fill="{ink["soft"]}">{name}</text>')
     for row, (name, (hits, total)) in enumerate(param2.items()):
@@ -125,29 +127,95 @@ def chart() -> str:
 
 def results() -> str:
     r = json.loads(RESULTS.read_text(encoding="utf-8"))
-    p, w, q, c = r["param2"], r["words"], r["requests"], r["notes"]
+    p, k, q, c = r["param2"], r["keywords"], r["requests"], r["notes"]
     rows = [
-        ("**Right note ranked first**", p["first"], w["first"]),
-        ("**Right note in the top three**", p["top3"], w["top3"]),
-        ("She got the right note straight away", p["answered_right"], None),
+        ("**Right note ranked first**", p["first"], k["first"]),
+        ("**Right note in the top three**", p["top3"], k["top3"]),
+        ("She got the right note straight away", p["answered_right"], k["first"]),
         ("She got a short list to choose from", p["asked_her_to_pick"], None),
-        ('It said "nobody has told me", although someone had', p["said_unknown"], None),
-        ("A wrong note was shown to her", p["answered_wrong"], None),
-        ('Said "I don\'t know", or asked, when nobody had told it', p["no_answer_refused"], None),
+        ("It showed nothing, although someone had told it", p["said_unknown"], k["said_unknown"]),
+        ("**A wrong note was shown to her**", p["answered_wrong"], k["answered_wrong"]),
+        ("**No answer existed, and it didn't show one**", p["no_answer_refused"], k["no_answer_refused"]),
         ("Request understood correctly", q["right"], None),
         ("Help offered when she called for help", q["help_offered"], None),
         ("Right care sentence among those offered", c["offered"], None),
     ]
     return "\n".join(
         [
-            "| Measure | Param 2 | Word matching | Test items |",
+            "| Measure | Suraksha, with Param 2 | Keyword search (BM25) | Test items |",
             "|---|:---:|:---:|:---:|",
-            *(
-                f"| {name} | **{pct(a, False)}** | {pct(b, False) if b else '–'} | {a['n']} |"  # noqa: RUF001
-                for name, a, b in rows
-            ),
+            *(f"| {name} | **{pct(a, False)}** | {pct(b, False) if b else '–'} | {a['n']} |" for name, a, b in rows),
         ]
     )
+
+
+#: Shown in the README: one of each outcome in each kind of language, failures included. All are in TEST_QUERIES.md.
+SAMPLES = (
+    "घर की दूसरी चाबी किसके पास है?",
+    "ಬ್ಯಾಂಕ್ ಪಾಸ್\u200cಬುಕ್ ಎಲ್ಲಿದೆ?",
+    "Is the milkman on leave?",
+    "doodh wala kitne din nahi aayega?",
+    "मेरा पासपोर्ट कहाँ है?",
+    "Who can let us in if we are locked out?",
+    "कार का बीमा कब ख़त्म होगा?",
+)
+
+
+def samples() -> str:
+    with queries.SHEET.open(encoding="utf-8-sig", newline="") as file:
+        rows = {row["query"]: row for row in csv.DictReader(file)}
+    said = {
+        "right note": "✅ The right note",
+        "asked: is it one of these?": "🟡 “Is it one of these?”",
+        "nobody has told me": "⚪ “Nobody has told me”",
+        "nothing found": "⚪ Nothing",
+        "wrong note": "❌ A wrong note",
+    }
+
+    def told(result: str, text: str, score: str = "") -> str:
+        shown = " / ".join(f"“{one}”" for one in text.split(" / ")) if text else ""
+        return said[result] + (f" ({float(score):.2f})" if score else "") + (f": {shown}" if shown else "")
+
+    lines = ["| Asked in | Test query | Suraksha returned | Keyword search returned |", "|---|---|---|---|"]
+    for query in SAMPLES:
+        row = rows[query]
+        meaning = f"<br><sub>{row['english']}</sub>" if row["english"] else ""
+        lines.append(
+            f"| {row['language']} | {query}{meaning} "
+            f"| {told(row['product_result'], row['product_returned_english'], row['score'])} "
+            f"| {told(row['keyword_result'], row['keyword_returned_english'])} |"
+        )
+    return "\n".join(lines)
+
+
+def languages() -> str:
+    """Which language was asked in, which the note was written in, and how often the right note came first."""
+    data = Data()
+    by = json.loads(RESULTS.read_text(encoding="utf-8"))["param2"]["by_language"]
+    name, written_in = queries.NAMES, ("en", "hi", "kn")
+
+    def count(rows: list[dict], language: str) -> str:
+        n = sum(row["language"] == language for row in rows)
+        return str(n) if n else "–"  # noqa: RUF001
+
+    lines = [
+        "| Language | Notes | Questions | Requests | Care notes |",
+        "|---|:---:|:---:|:---:|:---:|",
+        *(
+            f"| {name[one]} | {' | '.join(count(rows, one) for rows in (data.memories, data.questions, data.requests, data.notes))} |"
+            for one in name
+        ),
+        f"| **In all** | {' | '.join(f'**{len(rows)}**' for rows in (data.memories, data.questions, data.requests, data.notes))} |",
+        "",
+        "**Right note ranked first, by language pair (held-out half):**",
+        "",
+        "| Asked in | Note in English | Note in Hindi | Note in Kannada |",
+        "|---|:---:|:---:|:---:|",
+    ]
+    for asked in name:
+        cells = [by[f"{asked}>{note}"] for note in written_in]
+        lines.append(f"| {name[asked]} | " + " | ".join(f"{round(s['value'] * s['n'])} of {s['n']}" for s in cells) + " |")
+    return "\n".join(lines)
 
 
 def calls() -> str:
@@ -156,7 +224,7 @@ def calls() -> str:
 
 
 def readme(text: str) -> str:
-    for name, body in (("results", results()), ("calls", calls())):
+    for name, body in (("results", results()), ("samples", samples()), ("languages", languages()), ("calls", calls())):
         start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
         before, rest = text.split(start)
         text = f"{before}{start}\n{body}\n{end}{rest.split(end)[1]}"

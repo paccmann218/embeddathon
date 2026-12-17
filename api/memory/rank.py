@@ -31,9 +31,13 @@ STOPWORDS = frozenset({
 # fmt: on
 
 
-def tokens(text: str) -> set[str]:
+def words(text: str) -> list[str]:
     normal = unicodedata.normalize("NFC", (text or "").casefold())
-    return {t for t in _SPLIT.split(normal) if len(t) > 1 and t not in STOPWORDS}
+    return [t for t in _SPLIT.split(normal) if len(t) > 1 and t not in STOPWORDS]
+
+
+def tokens(text: str) -> set[str]:
+    return set(words(text))
 
 
 def overlap(a: str, b: str) -> float:

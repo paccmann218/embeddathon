@@ -221,8 +221,8 @@ class Param2Client:
     # ---- internals ----------------------------------------------------------------------------
 
     def _cache_key(self, text: str, instruction: str | None) -> str:
-        # Not the model name or address: the event API and our own copy serve the same weights, and
-        # scripts/check_parity.py proves their vectors match before we switch.
+        # Not the address: any server of the same open weights should give the same vector. If the
+        # address ever changes, compare a few vectors first and clear the cache if they differ.
         return hashlib.sha256(f"param2-embedding\x00{instruction or ''}\x00{text}".encode()).hexdigest()
 
     def _lookup(self, key: str) -> np.ndarray | None:

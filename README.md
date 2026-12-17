@@ -18,9 +18,12 @@ Suraksha finds the right note by meaning, and never makes one up.
 [Walkthrough](#walkthrough) ·
 [Features](#features) ·
 [How it works](#how-it-works) ·
-[Results](#results) ·
+[AI pipeline](#the-ai-pipeline) ·
 [Model calls](#every-model-call) ·
-[Quick start](#quick-start) ·
+[Results](#results) ·
+[Test queries](TEST_QUERIES.md) ·
+[Languages](#languages-tested) ·
+[Run it](#how-to-run-it) ·
 [Team](#team)
 
 <a href="https://youtu.be/T489xCrjCf0"><img src="docs/images/video.jpg" alt="Watch the demo video. Amma sits in her armchair with a tablet and asks in Hindi where the gas book is." width="100%"></a>
@@ -40,19 +43,45 @@ Built for the **BharatGen Embeddathon 2026** by
 | **The product** | One shared memory: ask in your own language, get the words of the person who said it |
 | **The AI** | Param 2 Embedding and no other model. It has nine listed purposes, led by cross-lingual semantic search |
 | **The safety rule** | Retrieval without generation. Every answer is something a person said, or "nobody has told me" |
-| **The evidence** | Right note ranked first for **88%** of unseen questions, against **22%** for word matching. [Full evaluation](EVALUATION.md) |
+| **The evidence** | Right note ranked first for **88%** of unseen questions, against **22%** for keyword search. [Every test query](TEST_QUERIES.md) |
 | **The check** | The evaluation runs again offline, with one command and no API key |
 
-## The problem
+### Find what you need
+
+| You want to know | Go to |
+|---|---|
+| What it does, and for whom | [What it does, and for whom](#what-it-does-and-for-whom) |
+| How to run it | [How to run it](#how-to-run-it), with or without a key |
+| Every model call | [Every model call](#every-model-call) and [MODEL_CALLS.md](MODEL_CALLS.md) |
+| Results, and a comparison with keyword search | [Results](#results) and [EVALUATION.md](EVALUATION.md) |
+| Our test queries, what came back, and how often it was right | [TEST_QUERIES.md](TEST_QUERIES.md), or the [spreadsheet](api/eval/test_queries.csv) |
+| Languages tested | [Languages tested](#languages-tested) |
+| Credits | [Credits](#credits) |
+
+## What it does, and for whom
+
+**Suraksha Yaad remembers the small, important facts of a home, and gives them back to an older parent in the words of the
+person who said them.**
 
 Amma lives in Bengaluru. Her son is in Pune, her daughter is in Delhi, and her helper speaks Kannada. Where the spare key
 is, where the gas book went, that she is allergic to penicillin, whether she ate lunch: each person knows a part of it,
 in a different language. So she phones and asks. When nobody picks up, she doesn't know.
 
-- **Word search fails her.** A Hindi question and an English note share no words.
-- **A chatbot is a risk.** It can sound certain and be wrong. For a key or an allergy, that is worse than no answer.
+| Who | What is hard today | What Suraksha Yaad gives them |
+|---|---|---|
+| **Amma**, the parent | She forgets small things, doesn't type English, and doesn't like to keep calling | She asks in her own words and language, and gets a real answer or an honest "nobody has told me" |
+| **Rahul and Priya**, her children in other cities | The same questions, again and again, often at work | They answer once, in any language, and can add their voice |
+| **Lakshmi**, her helper | What she notices each day gets lost between languages | She writes in Kannada. The family reads it in English or Hindi |
+| **Whoever comes in an emergency** | Nobody knows who has the key, or about the allergy | One card, with facts the family has already confirmed |
+| **Her doctor** | "How has she been?" gets a vague answer | Thirty days of notes by topic, with dates and the medicine log |
 
-This is a search problem, not a writing problem, which makes it a natural job for a multilingual embedding model.
+**Why this needs an embedding model, and not a chatbot or a search box**
+
+- **Keyword search fails her.** A Hindi question and an English note share no words. In our test it found nothing at all for
+  60% of the questions.
+- **A chatbot is a risk.** It can sound certain and be wrong. For a key or an allergy, that is worse than no answer.
+- **This is a search problem, not a writing problem.** The right sentence already exists, because someone in the family
+  said it. The hard part is finding it across languages, and knowing when it isn't there. That is what we ask of Param 2.
 
 ## Walkthrough
 
@@ -61,7 +90,7 @@ This is a search problem, not a writing problem, which makes it a natural job fo
 </div>
 
 Prefer to watch? See the [2-minute demo video](https://youtu.be/T489xCrjCf0). To try it yourself,
-[start the product](#quick-start), then choose **Try it as Amma**. It takes about a minute. No sign-in and no API key are
+[start the product](#how-to-run-it), then choose **Try it as Amma**. It takes about a minute. No sign-in and no API key are
 needed for these steps, and each visitor gets a private copy.
 
 1. Press **Ask for her**. Suraksha says nobody has told it, and offers to ask Rahul.
@@ -138,10 +167,51 @@ sequenceDiagram
   S-->>A: Rahul's words, his voice, the date, and why
 ```
 
+## The AI pipeline
+
+One model, used in many ways. Param 2 turns text into 2048 numbers that stand for its meaning. Everything after that is
+arithmetic and plain code that anyone can read and test.
+
+```mermaid
+flowchart TB
+  subgraph W ["When someone tells it something"]
+    N["A note, in any language"] --> X["Add context<br/>the question it answers, the speaker's name"]
+    X --> E1["Param 2 Embedding"] --> V[("2048 numbers,<br/>stored under a hash")]
+  end
+  subgraph Q ["When Amma says something"]
+    H["Her words, in any language"] --> E2["Param 2 Embedding<br/>two vectors, fetched together"]
+    E2 --> I["What does she want?<br/>159 labelled examples"]
+    I -->|"a question"| F["Keep only notes<br/>she may see"]
+    F --> S["Cosine similarity<br/>with every note"]
+    S --> D{"Strong enough,<br/>or clearly ahead?"}
+    D -->|"yes"| A["Her family's words,<br/>their voice, and why"]
+    D -->|"a close race"| P["Is it one of these?"]
+    D -->|"no"| U["Nobody has told me.<br/>Shall I ask Rahul?"]
+  end
+  V --> S
+  U -->|"Rahul answers once"| N
+```
+
+The last arrow matters most. Every "I don't know" can become an answer, so the memory grows from the questions she really
+asks.
+
+| Step | What happens | Detail |
+|---|---|---|
+| **1. Tidy** | Extra spaces are removed. Nothing is translated or transliterated | Param 2 reads Hindi, Kannada, English and Hindi in English letters as they are |
+| **2. Add context** | An answer is joined to the question it answers. "I" gets the speaker's name | Only for the model. People always see the original words |
+| **3. Embed** | Param 2 returns 2048 numbers, scaled to length 1 | Questions carry the model card's instruction, "Retrieve text based on user query." Notes carry none |
+| **4. Cache** | Each vector is stored under a SHA-256 hash of the text | The same sentence is never sent twice. Forgetting a note deletes its vector |
+| **5. Understand** | Her words are compared with 159 examples of ten kinds of request | The shared average is subtracted, then each kind scores the mean of its three closest examples |
+| **6. Check consent** | Notes the person may not see are removed **before** any comparison | Cedar policies, with each decision logged |
+| **7. Compare** | Cosine similarity against every remaining note | An exact search. A family has hundreds of notes, so no approximate index is needed |
+| **8. Decide** | Answer, ask, or admit it doesn't know | The cut-offs below |
+| **9. Prefer the newest** | If two matching notes are about the same thing, the later one wins | "Same thing" means their own similarity is 0.781 or more |
+| **10. Explain** | The score, the cut-offs and the runner-up are shown on request | "Why this answer?" |
+| **11. Learn** | An unanswered question goes to one person, once. The reply becomes a note | The next wording of the question finds it |
+
 ### When it answers, and when it doesn't
 
-The score is the cosine similarity between two Param 2 vectors, and nothing else. The cut-offs were chosen on the
-development half of the test set and then fixed.
+The score is the cosine similarity between two Param 2 vectors, and nothing else.
 
 | Best match | Outcome | She sees |
 |---|---|---|
@@ -149,6 +219,11 @@ development half of the test set and then fixed.
 | 0.61 to 0.71, and at least 0.10 ahead of the next note | **Found** | The same |
 | 0.61 to 0.71, with a rival close behind | **Unsure** | "Is it one of these?", with up to three notes |
 | Below 0.61 | **Unknown** | "Nobody has told me. Shall I ask Rahul?" |
+
+**How these numbers were chosen.** They were measured, not guessed. On the development half of the test set, each outcome
+was given a worth: **+1** for the right note, **+0.5** for a short list that contains it, **+1** for "I don't know" when
+nobody had told it, and **−2** for a wrong note, because misleading her is the worst outcome. We tried every combination of
+the three cut-offs in steps of 0.005, took the middle of the best ones, and fixed them before scoring the other half.
 
 ### The techniques
 
@@ -179,38 +254,67 @@ More detail is in [ARCHITECTURE.md](ARCHITECTURE.md).
 All numbers come from the half of the test set that was never used for tuning.
 
 <div align="center">
-<img src="docs/images/results.svg" alt="Share of questions where the right note ranked first. Param 2 reaches 93% in the same language, 93% across languages, 73% for Hindi in English letters and 88% overall. Word matching reaches 60%, 0%, 27% and 22%." width="760">
-<br><sub>Share of questions where the right note ranked first. Word matching is the method our earlier version used.</sub>
+<img src="docs/images/results.svg" alt="Share of questions where the right note ranked first. Param 2 reaches 93% in the same language, 93% across languages, 73% for Hindi in English letters and 88% overall. Keyword search reaches 60%, 0%, 27% and 22%." width="760">
+<br><sub>Share of questions where the right note ranked first. Both methods searched the same 60 notes.</sub>
 </div>
 
 <br>
 
 <!-- results:start -->
-| Measure | Param 2 | Word matching | Test items |
+| Measure | Suraksha, with Param 2 | Keyword search (BM25) | Test items |
 |---|:---:|:---:|:---:|
 | **Right note ranked first** | **88%** | 22% | 60 |
 | **Right note in the top three** | **100%** | 23% | 60 |
-| She got the right note straight away | **55%** | – | 60 |
+| She got the right note straight away | **55%** | 22% | 60 |
 | She got a short list to choose from | **32%** | – | 60 |
-| It said "nobody has told me", although someone had | **12%** | – | 60 |
-| A wrong note was shown to her | **2%** | – | 60 |
-| Said "I don't know", or asked, when nobody had told it | **95%** | – | 20 |
+| It showed nothing, although someone had told it | **12%** | 60% | 60 |
+| **A wrong note was shown to her** | **2%** | 18% | 60 |
+| **No answer existed, and it didn't show one** | **95%** | 65% | 20 |
 | Request understood correctly | **78%** | – | 40 |
 | Help offered when she called for help | **100%** | – | 4 |
 | Right care sentence among those offered | **100%** | – | 15 |
 <!-- results:end -->
 
-**How to read this**
+**Compared with keyword search.** We used BM25, the formula behind most keyword search engines, with its usual settings. The
+word matching in our earlier version finds the same 22%.
+
+- **It finds what keywords can't.** Across languages, keyword search found none of the 30 answers, because two scripts share
+  no words. Param 2 ranked 28 of the 30 first.
+- **It misleads her far less.** Keyword search showed a wrong note for 11 of 60 questions. Suraksha did so once.
+- **It knows when it doesn't know.** When no answer existed, keyword search still showed a note 7 times out of 20. Suraksha
+  did so once.
+
+### Test queries, and what came back
+
+[TEST_QUERIES.md](TEST_QUERIES.md) lists **all 138 held-out test items**: 80 questions, 40 requests and 18 care notes. For each
+one it shows what Suraksha returned and whether that was right. For every question, it also shows what keyword search
+returned. A few of them, two misses included:
+
+<!-- samples:start -->
+| Asked in | Test query | Suraksha returned | Keyword search returned |
+|---|---|---|---|
+| Hindi | घर की दूसरी चाबी किसके पास है?<br><sub>Who has the other house key?</sub> | ✅ The right note (0.76): “The spare house key is with Mrs. Iyer on the first floor.” | ⚪ Nothing |
+| Kannada | ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಎಲ್ಲಿದೆ?<br><sub>Where is the bank passbook?</sub> | ✅ The right note (0.78): “The bank passbook is kept under my sarees.” | ⚪ Nothing |
+| English | Is the milkman on leave? | 🟡 “Is it one of these?” (0.62): “The milkman will not come for a week from tomorrow.” / “The lift is not working today.” | ⚪ Nothing |
+| Hindi in English letters | doodh wala kitne din nahi aayega?<br><sub>How many days will the milkman not come?</sub> | ✅ The right note (0.71): “The milkman will not come for a week from tomorrow.” | ⚪ Nothing |
+| Hindi | मेरा पासपोर्ट कहाँ है?<br><sub>Where is my passport?</sub> | ⚪ “Nobody has told me” (0.60) | ⚪ Nothing |
+| English | Who can let us in if we are locked out? | ⚪ “Nobody has told me” (0.55) | ❌ A wrong note: “The television recharge runs out at the end of this month.” |
+| Hindi | कार का बीमा कब ख़त्म होगा?<br><sub>When does the car insurance run out?</sub> | ❌ A wrong note (0.69): “The health insurance renewal is due in April.” | ❌ A wrong note: “The incense sticks have run out.” |
+<!-- samples:end -->
+
+The number in brackets is the match score. Notes are shown in English here, whatever language they were written in. The same
+data is in a [spreadsheet](api/eval/test_queries.csv).
+
+### How far to trust these numbers
 
 - The test set is small and was drafted by an AI, so treat these as a first measurement. The 95% interval for the 88% is
   80% to 97%. "Help offered" rests on only four requests.
-- Word matching scores zero across languages because two scripts share no words. That gap is the reason for an embedding
-  model.
+- The test half was never used for tuning, and different wordings of one question never cross between the halves.
 - Holding back is deliberate. She gets a straight answer 55% of the time and a short list 32% of the time, so that a wrong
   note is rare.
 - Vectors cut to 256 numbers did nearly as well (87%), which would take an eighth of the storage.
 
-[EVALUATION.md](EVALUATION.md) has the results for all 12 language pairs, the method and real examples of where it fails.
+[EVALUATION.md](EVALUATION.md) has the method, the confidence intervals and the failures.
 
 ### What we learned about Param 2
 
@@ -221,15 +325,66 @@ All numbers come from the half of the test set that was never used for tuning.
 | **A close race says more than a low score.** Wrong matches often score as high as right ones, but with a rival just behind | Wrong answers shown | None left on our development questions |
 | **The query instruction helps.** We measured with and without it | 41 answered outright | 46 answered outright |
 
+## Languages tested
+
+Screens are in **Hindi, Kannada and English**. We measured questions in those three, and in **Hindi typed in English
+letters**, the way many families write on their phones. The full test set holds:
+
+<!-- languages:start -->
+| Language | Notes | Questions | Requests | Care notes |
+|---|:---:|:---:|:---:|:---:|
+| Hindi | 18 | 40 | 18 | 12 |
+| Kannada | 18 | 40 | 14 | 14 |
+| English | 24 | 40 | 18 | 10 |
+| Hindi in English letters | – | 40 | 14 | – |
+| **In all** | **60** | **160** | **64** | **36** |
+
+**Right note ranked first, by language pair (held-out half):**
+
+| Asked in | Note in English | Note in Hindi | Note in Kannada |
+|---|:---:|:---:|:---:|
+| Hindi | 5 of 6 | 5 of 5 | 4 of 4 |
+| Kannada | 5 of 6 | 5 of 5 | 4 of 4 |
+| English | 5 of 6 | 5 of 5 | 4 of 4 |
+| Hindi in English letters | 5 of 6 | 4 of 5 | 2 of 4 |
+<!-- languages:end -->
+
+**Also tried by hand.** Param 2 is built for 22 Indian languages and English. On 16 December we typed nine unprepared
+questions in six more languages into the running product. This is a quick look, not a measurement:
+
+| Language | Asked | What happened |
+|---|---|---|
+| Bengali | Who has the other house key? | ✅ Found the right note, written in Hindi (0.81) |
+| Bengali | Who is the family doctor? | ⚪ Missed. It said nobody had told it (0.605, just under the cut-off) |
+| Gujarati | When will Priya come? | ✅ Found the right note, written in English (0.71) |
+| Marathi | Who is my doctor? | 🟡 Offered a short list with the right note |
+| Marathi | Who has the bank locker? | ✅ Rightly said that nobody had told it |
+| Tamil | Where are my glasses? | ⚪ Missed at first. ✅ Found in a second wording, after we reworded that sample note (0.70) |
+| Telugu | Did I take my medicine? | ✅ Opened today's medicine log |
+| Telugu | Tell me about my penicillin allergy | 🟡 Wasn't sure what was meant, so it asked |
+| Punjabi | Was the milkman paid? | 🟡 Wasn't sure what was meant, so it asked |
+
 ## How it meets the judging criteria
 
 | Criterion | Our answer | Check it yourself |
 |---|---|---|
 | **Useful, and serves India** | A home where three languages meet, for someone who doesn't type English | [The demo video](https://youtu.be/T489xCrjCf0) or [the walkthrough](#walkthrough) |
 | **Works end to end** | Amma, family and helper screens, with real notes, questions and alerts between them | `python -m pytest` runs the whole story on recorded Param 2 vectors |
-| **Quality of results** | Held-out test, a baseline, confidence intervals and published failures | `python -m eval.run` repeats the whole evaluation with no key |
+| **Quality of results** | Held-out test, a standard baseline, confidence intervals and every result published | `python -m eval.run` repeats the whole evaluation with no key |
 | **Only Param 2** | One gateway, one published list of purposes | `python -m pytest tests/test_no_hidden_models.py`, or watch live calls at `/how/` |
 | **Clearly explained** | "Why this answer?" under every answer from her notes | This page, [ARCHITECTURE.md](ARCHITECTURE.md) and [MODEL_CALLS.md](MODEL_CALLS.md) |
+
+### Where to look, depending on what you care about
+
+| If you care about | Look at |
+|---|---|
+| **The person using it** | [The demo video](https://youtu.be/T489xCrjCf0): she never types English, never signs in, and is never left with a guess |
+| **The model** | [What we learned about Param 2](#what-we-learned-about-param-2), with scores before and after each change |
+| **Indian languages** | [Languages tested](#languages-tested), with Hindi in English letters measured separately |
+| **Honest measurement** | [TEST_QUERIES.md](TEST_QUERIES.md): every held-out item, misses included |
+| **Safety and privacy** | [Responsible by design](#responsible-by-design) and the [consent rules](api/policy/base.cedar) |
+| **Engineering** | [The AI pipeline](#the-ai-pipeline), [ARCHITECTURE.md](ARCHITECTURE.md) and over 100 automated tests |
+| **Whether it could grow** | One open model, plain arithmetic and no vector database. Adding a phrase means adding one line to a file |
 
 ## Every model call
 
@@ -265,7 +420,7 @@ notes are recorded and played back, never transcribed. Details are in [MODEL_CAL
 | **Practice mode** | This demo never phones or messages anyone, and says so on screen |
 | **Invented people** | The family, notes and phone numbers in the demo are made up |
 
-## Quick start
+## How to run it
 
 You need **Python 3.12** and **Node 20** or later.
 
@@ -281,7 +436,7 @@ cd api
 python -m venv .venv
 source .venv/bin/activate          # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env               # optional: add your Param 2 key and API address
+cp .env.example .env               # optional: put your Param 2 key and API address in .env
 python -m uvicorn server:server --port 8002
 ```
 
@@ -295,6 +450,9 @@ Open **http://localhost:8002**.
 
 <details>
 <summary><b>Settings</b></summary>
+
+[`api/.env.example`](api/.env.example) holds variable names only. Real values go in `api/.env`, which git ignores, and a test
+fails if a value or a key is ever added to the example.
 
 | Variable in `api/.env` | Purpose | Default |
 |---|---|---|
@@ -315,7 +473,7 @@ Open **http://localhost:8002**.
 cd api
 pip install -r requirements-dev.txt
 python -m pytest              # over 100 tests, all offline
-python -m eval.run            # the evaluation, offline, from recorded vectors
+python -m eval.run            # the evaluation and TEST_QUERIES.md, offline
 python -m eval.run --record   # fetch the vectors again (needs a key)
 python -m scripts.write_docs  # rebuild the tables and chart on this page
 ```
@@ -337,12 +495,13 @@ api/
 ├── policy/        consent rules in Cedar
 ├── proactive/     reminders and messages
 ├── notify/        browser notifications
-├── eval/          the test set and scoring
+├── eval/          the test set, keyword search baseline and scoring
 ├── data/          sample story, care sentences, example requests, recorded vectors
 └── tests/
 web/               Amma, family and helper screens, the tour and "How it works" (Next.js, React, Tailwind)
 wear-os/           the watch app (Kotlin, Jetpack Compose)
 docs/images/       pictures used on this page
+TEST_QUERIES.md    every held-out test item and what came back
 ```
 
 </details>

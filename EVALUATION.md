@@ -19,6 +19,20 @@ Brackets are 95% bootstrap intervals. The test half is small (60 answerable ques
 | “Nobody has told me”, although someone had | 12% (5 to 20) |
 | A wrong memory | 2% (0 to 5) |
 
+## Compared with keyword search
+
+The same questions and notes, given to BM25, the formula behind most keyword search engines, with its usual settings. It shows its best match whenever a word is shared.
+
+| Measure | Param 2 | Keyword search (BM25) |
+|---|---|---|
+| Right note ranked first | 88% (80 to 97) | 22% (12 to 33) |
+| Right note in the top three | 100% (100 to 100) | 23% (13 to 35) |
+| A wrong note shown to her | 2% (0 to 5) | 18% (8 to 28) |
+| Nothing shown, although someone had told it | 12% (5 to 20) | 60% (47 to 72) |
+| No answer existed, and it didn't show one | 95% (85 to 100) | 65% (45 to 85) |
+
+Every question, with what each method returned, is in [TEST_QUERIES.md](TEST_QUERIES.md).
+
 ## Search, by language
 
 Right memory ranked first. “Hindi → English” means a Hindi question and an English note.
