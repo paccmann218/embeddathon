@@ -3,7 +3,8 @@
 **A family memory for an ageing parent.** Amma asks in Hindi. Her son answers in English. Her helper writes in Kannada.
 Everyone finds the right note by meaning, in the words of the person who said it.
 
-Built for the BharatGen Embeddathon 2026. **Param 2 Embedding is the only AI model in the product.**
+Built for the BharatGen Embeddathon 2026 by [Naomi Andrea Pereira](https://github.com/paccmann218) and
+[Harshendra M](https://github.com/harshendram). **Param 2 Embedding is the only AI model in the product.**
 
 ## The problem
 
@@ -152,6 +153,13 @@ python -m eval.run --record   # fetch the vectors again (needs a key)
 - The event API can take several seconds at busy times.
 - The people, notes and phone numbers in the demo are invented.
 
+## Team
+
+| Member | GitHub | Contribution |
+|---|---|---|
+| **Naomi Andrea Pereira** | [paccmann218](https://github.com/paccmann218) | Optimised the codebase and made the crucial decisions |
+| **Harshendra M** | [harshendram](https://github.com/harshendram) | Helped choose the architecture and gave the project its head start |
+
 ## Earlier work
 
 This project reuses parts of **Suraksha**, our own earlier project, with the organisers' approval.
@@ -170,4 +178,5 @@ Every other AI service in the original (language, speech and document models) wa
 - Illustrations are SVG made for this project
 - AI coding tools (Claude Code) helped write the code, the sample sentences and the test set. They are not part of the product
 
-Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE).
+Copyright 2026 Naomi Andrea Pereira and Harshendra M. Licensed under [Apache 2.0](LICENSE), the same licence as Param 2
+Embedding. See [NOTICE](NOTICE).
