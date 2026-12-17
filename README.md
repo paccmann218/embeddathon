@@ -14,6 +14,7 @@ Suraksha finds the right note by meaning, and never makes one up.
 [![Wear OS](https://img.shields.io/badge/Wear_OS-Kotlin-33201a?style=flat-square&logo=kotlin&logoColor=white)](wear-os/)
 [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-1a7f5a?style=flat-square)](LICENSE)
 
+[Demo video](https://youtu.be/T489xCrjCf0) ·
 [Walkthrough](#walkthrough) ·
 [Features](#features) ·
 [How it works](#how-it-works) ·
@@ -22,7 +23,9 @@ Suraksha finds the right note by meaning, and never makes one up.
 [Quick start](#quick-start) ·
 [Team](#team)
 
-<img src="docs/images/hero.png" alt="The Suraksha home page. Amma sits in her armchair with a tablet and asks in Hindi where the gas book is." width="100%">
+<a href="https://youtu.be/T489xCrjCf0"><img src="docs/images/video.jpg" alt="Watch the demo video. Amma sits in her armchair with a tablet and asks in Hindi where the gas book is." width="100%"></a>
+
+**[▶ Watch the 2-minute demo video](https://youtu.be/T489xCrjCf0)**
 
 Built for the **BharatGen Embeddathon 2026** by
 [Naomi Andrea Pereira](https://github.com/paccmann218) and [Harshendra M](https://github.com/harshendram)
@@ -57,7 +60,8 @@ This is a search problem, not a writing problem, which makes it a natural job fo
 <img src="docs/images/walkthrough.gif" alt="Six steps: Amma asks in Hindi, Suraksha says nobody has told it, Rahul answers in English with his voice, and Amma finds his answer when she asks in other words." width="820">
 </div>
 
-[Start the product](#quick-start), then choose **Try it as Amma**. It takes about a minute. No sign-in and no API key are
+Prefer to watch? See the [2-minute demo video](https://youtu.be/T489xCrjCf0). To try it yourself,
+[start the product](#quick-start), then choose **Try it as Amma**. It takes about a minute. No sign-in and no API key are
 needed for these steps, and each visitor gets a private copy.
 
 1. Press **Ask for her**. Suraksha says nobody has told it, and offers to ask Rahul.
@@ -221,7 +225,7 @@ All numbers come from the half of the test set that was never used for tuning.
 
 | Criterion | Our answer | Check it yourself |
 |---|---|---|
-| **Useful, and serves India** | A home where three languages meet, for someone who doesn't type English | [The walkthrough](#walkthrough) |
+| **Useful, and serves India** | A home where three languages meet, for someone who doesn't type English | [The demo video](https://youtu.be/T489xCrjCf0) or [the walkthrough](#walkthrough) |
 | **Works end to end** | Amma, family and helper screens, with real notes, questions and alerts between them | `python -m pytest` runs the whole story on recorded Param 2 vectors |
 | **Quality of results** | Held-out test, a baseline, confidence intervals and published failures | `python -m eval.run` repeats the whole evaluation with no key |
 | **Only Param 2** | One gateway, one published list of purposes | `python -m pytest tests/test_no_hidden_models.py`, or watch live calls at `/how/` |
